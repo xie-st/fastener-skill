@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读数点 · 学术汇报</title>
+<style>
+*{box-sizing:border-box}
+body{background:white;color:#16283b;font:400 19px/1.65 "Source Han Serif SC","思源宋体",SimSun,serif;margin:0}
+main{width:min(86vw,1120px);margin:max(36px,6vh) auto}h1{font:400 clamp(36px,4.2vw,58px)/1.36 "华文中宋",STZhongsong,serif;margin:0;position:relative;isolation:isolate}
+h1:before{content:"";position:absolute;z-index:-1;width:1.45em;height:.47em;top:0;left:-.12em;background:#89c9ff;opacity:.62}
+p{margin:.9em 0}small,output{color:#50677c;font:400 .83em/1.55 MiSans,Arial,"Microsoft YaHei",sans-serif}
+.matrix{display:grid;grid-template-columns:14% repeat(3,1fr);text-align:center;align-items:center;margin:4vh 0 3vh;row-gap:1.8vh}
+.row{text-align:left}
+button{font:inherit;border:0;background:none;text-align:center;cursor:pointer;padding:0;color:inherit;touch-action:manipulation}
+button:focus-visible{outline:2px solid #3073a7;outline-offset:2px}
+svg{display:block;width:100%;height:clamp(46px,9vh,88px);overflow:visible}
+circle{paint-order:stroke fill;transition:stroke .11s,fill .11s,stroke-width .11s,r .11s}
+section{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7em}
+#reading{color:#16283b;font-weight:500}
+@media(max-width:670px){body{font-size:15px}main{width:92vw}svg{height:15vw}.row{font-size:.9em}.matrix{row-gap:2.6vh}section{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){circle{transition:none}}
+</style>
+<main>
+<h1>读数时，颜色怎么变？</h1>
+<p>粉圈标出你在看的位置，圆心保留这条线的颜色。只有最浅一档会变成白心。</p>
+<div class="matrix"><div></div><div>深色</div><div>标准色</div><div>浅色</div></div>
+<section><output id="reading" aria-live="polite"></output><small>每组从左到右为原色、读数状态和实际小点。悬停或点按可试读。</small></section>
+</main>
+<script>
+// 读数点用同色系下一档做圆心。圆心覆盖描边的内半边，粉圈向外生长。
+const pointRamps = {
+ blue:   ['#3073a7','#89c9ff','#d4ebff','#ffffff'],
+ mint:   ['#208471','#80dfb5','#cff4e3','#ffffff'],
+ violet: ['#7656a3','#c3a1ff','#e9dcff','#ffffff'],
+ apricot:['#e19747','#ffbc76','#ffe3c4','#ffffff']
+};
+function pointCore(color){
+ const hex=String(color).toLowerCase();
+ const key=({'#16283b':'#3073a7','#3979b5':'#3073a7','#369b82':'#208471'})[hex]||hex;
+ for(const ramp of Object.values(pointRamps)){
+  const i=ramp.indexOf(key);
+  if(i>=0)return ramp[Math.min(i+1,ramp.length-1)]
+ }
+ return color
+}
+
+const colors=['天蓝','薄荷','淡紫','杏橙'],host=document.querySelector('.matrix'),reading=document.querySelector('output');
+const pink='#ff9cab';
+let chosen=null;
+function draw(b,active){
+ const [one,,small]=b.querySelectorAll('circle');
+ const core=pointCore(b.dataset.col);
+ for(const c of [small]){
+  c.setAttribute('fill',active?core:b.dataset.col);c.setAttribute('stroke',active?pink:b.dataset.col);
+  c.setAttribute('stroke-width',active?(7):0)
+ }
+}
+function select(b){
+ if(chosen)draw(chosen,false);
+ chosen=b;draw(b,true);reading.textContent=b.getAttribute('aria-label')
+}
+for(const [k,r] of Object.values(pointRamps).entries()){
+ const row=document.createElement('div');row.className='row';row.textContent=colors[k];host.append(row);
+ for(let i=0;i<3;i++){
+  const b=document.createElement('button'),base=r[i],core=pointCore(base);
+  b.dataset.col=base;b.setAttribute('aria-label',colors[k]+'　'+base+'  →  '+core);
+  b.innerHTML='<svg viewBox="0 0 250 78" aria-hidden="true"><circle cx="50" cy="39" r="17"/><path d="M86 39h21m-6-6 6 6-6 6" stroke="#748999" fill="none" stroke-width="1.6"/><circle cx="147" cy="39" r="17" fill="'+core+'" stroke="'+pink+'" stroke-width="14"/><circle cx="214" cy="39" r="7.2"/></svg>';
+  b.querySelector('circle').setAttribute('fill',base);draw(b,false);b.onfocus=b.onclick=()=>select(b);b.onpointerenter=e=>{if(e.pointerType!=='touch')select(b)};
+  b.onpointerleave=e=>{if(e.pointerType!=='touch')draw(b,false)};b.onblur=()=>draw(b,false);
+  host.append(b);if(!k&&!i)reading.textContent=b.getAttribute('aria-label')
+ }
+}
+</script></html>
