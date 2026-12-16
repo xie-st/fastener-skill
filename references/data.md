@@ -25,4 +25,4 @@
 
 ## 读数点
 
-趋势图可在页面的 `seriesColors` 数组中按序列提供十六进制色号。例如 `["#3073a7","#208471"]`。缺省沿用模板线色。圆心取值见 [设计原则](design.md) 和 [交互色样](../assets/points.html)。指针、触屏和键盘使用同一取色逻辑。
+趋势图可在页面的 `seriesColors` 数组中按序列提供十六进制色号。例如 `["#1e66f5","#179299"]`。缺省沿用模板线色。自定义时可直接从 [Catppuccin 色表](https://github.com/catppuccin/catppuccin#-palette) 选择色号。圆心取值见 [设计原则](design.md) 和 [交互色样](../assets/points.html)。指针、触屏和键盘使用同一取色逻辑。

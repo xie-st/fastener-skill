@@ -1,10 +1,10 @@
-# 交互式学术汇报 · Academic HTML Deck
+# 交互式 HTML 模板
 
-一套用于中文学术汇报的设计原则和单文件 HTML 模板。下载后，用浏览器打开即可离线翻页、读图和查表。
+用于演示、读图和查表的中文设计规范与组件。每份演示都是一个独立的 HTML 文件，用浏览器打开即可离线使用。
 
-[下载完整模板包](https://github.com/xie-st/academic-html-deck/archive/refs/heads/main.zip)　·　[设计原则](references/design.md)　·　[数据格式](references/data.md)
+[下载完整模板包](https://github.com/xie-st/interactive-html-templates/archive/refs/heads/main.zip)　·　[设计原则](references/design.md)　·　[数据格式](references/data.md)
 
-![趋势图在 18 点同时标出工作日 94 千人次和周末 60 千人次，两条线的圆心分别为浅蓝和浅绿](examples/trend.png)
+![趋势图在 18 点同时标出工作日 94 千人次和周末 60 千人次，两条线的圆心分别为浅蓝和浅青绿](examples/trend.png)
 
 ## 设计原则如何落到图上
 
@@ -33,6 +33,16 @@ python scripts/build.py examples/commute.json report.html
 ```
 
 脚本只使用 Python 标准库。输出路径已存在时，脚本会保留原文件并提示换用新路径。生成后请核对文字、单位与数据来源。
+
+## 配色
+
+颜色直接取自 [catppuccin/catppuccin](https://github.com/catppuccin/catppuccin#-palette)。章节标记用 Mocha，彩色曲线用 Latte。读数点的浅色档由模板混入白色生成，具体规则见 [设计原则](references/design.md#配色来源)。
+
+HTML 内置色表，演示和生成文稿均无需联网。维护模板时，可运行以下命令核对[上游版本](https://github.com/catppuccin/catppuccin/tree/d09787dd98ca6fba08af5ef2ae94a7e09f17daca)。去掉 `--check` 即可同步模板和设计文档。使用本地检出的上游仓库时，加上 `--repo 路径`。
+
+    python scripts/sync_palette.py --check
+
+[Catppuccin 授权说明](references/Catppuccin-LICENSE.txt)
 
 ## 字体与素材
 
