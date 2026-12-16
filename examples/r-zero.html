@@ -2,59 +2,724 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>交互式 HTML 模板</title>
-<!-- 修改下方 JSON。目录按 chapter 首次出现的顺序生成，标题返回目录。
-     复制或删减 pages 中的整条记录即可。focus 与 highlights 均从 0 开始。
-     背景、排版、读图交互与翻页代码在下方，无需联网。 -->
+<title>R-Zero · ICLR 2026</title>
+<!-- 题名、章节、表格与图表数据。双语文案按 English|中文 排列，页序与下方各页绘图函数对应。 -->
 <script type="application/json" id="deck">
 {
-  "title": "城市出行观察",
-  "subtitle": "站点、客流与通勤时间",
-  "note": "演示数据　用于展示图表与交互，非实际调查结果。",
+  "title": "R-Zero: Self-Evolving Reasoning LLM from Zero Data",
+  "authors": "Chengsong Huang, Wenhao Yu et al.   ·   ICLR 2026",
+  "sources": {
+    "R-Zero": "https://arxiv.org/abs/2508.05004",
+    "Absolute Zero": "https://arxiv.org/abs/2505.03335"
+  },
+  "chapters": [
+    "Method|方法",
+    "Results|实验结果",
+    "Stability|训练稳定性",
+    "Human data & RSI|人工数据与自我改进"
+  ],
+  "models": [
+    "Qwen3-4B",
+    "Qwen3-8B",
+    "OctoThinker-3B",
+    "OctoThinker-8B"
+  ],
+  "methods": [
+    "Base|基础模型",
+    "Absolute Zero",
+    "Frozen Challenger|冻结出题者",
+    "R-Zero"
+  ],
+  "benchmarks": [
+    "AMC",
+    "Minerva",
+    "MATH",
+    "GSM8K",
+    "Olympiad",
+    "AIME25",
+    "AIME24",
+    "SuperGPQA",
+    "MMLU-Pro",
+    "BBEH"
+  ],
+  "tables": {
+    "1": [
+      [
+        42.57,
+        45.7,
+        38.24,
+        68.2,
+        87.79,
+        41.04,
+        10.3,
+        6.7
+      ],
+      [
+        46.42,
+        52.45,
+        41.96,
+        76.2,
+        89.34,
+        42.56,
+        10.2,
+        12.2
+      ],
+      [
+        45.01,
+        45.0,
+        45.22,
+        72.8,
+        87.87,
+        41.19,
+        10.2,
+        12.8
+      ],
+      [
+        49.93,
+        57.27,
+        52.94,
+        79.6,
+        92.12,
+        44.59,
+        9.6,
+        13.4
+      ],
+      [
+        48.64,
+        51.95,
+        50.0,
+        78.0,
+        89.08,
+        44.74,
+        12.1,
+        14.6
+      ],
+      [
+        52.68,
+        57.89,
+        57.9,
+        76.6,
+        92.0,
+        47.8,
+        18.2,
+        18.4
+      ],
+      [
+        52.1,
+        60.7,
+        57.72,
+        81.6,
+        92.56,
+        46.44,
+        11.6,
+        14.1
+      ],
+      [
+        53.72,
+        61.67,
+        60.66,
+        82.0,
+        94.09,
+        48.89,
+        13.3,
+        15.4
+      ],
+      [
+        26.64,
+        17.19,
+        24.26,
+        55.0,
+        73.69,
+        16.15,
+        0.21,
+        0.0
+      ],
+      [
+        27.23,
+        22.5,
+        22.7,
+        53.2,
+        75.8,
+        13.2,
+        0.5,
+        2.7
+      ],
+      [
+        27.51,
+        20.19,
+        24.63,
+        54.6,
+        74.98,
+        15.7,
+        0.1,
+        2.4
+      ],
+      [
+        29.32,
+        27.03,
+        27.57,
+        54.2,
+        74.98,
+        18.22,
+        3.23,
+        0.0
+      ],
+      [
+        36.41,
+        32.11,
+        41.91,
+        65.2,
+        86.96,
+        26.52,
+        1.56,
+        0.62
+      ],
+      [
+        36.6,
+        32.5,
+        44.9,
+        62.8,
+        87.0,
+        25.6,
+        3.3,
+        0.1
+      ],
+      [
+        36.98,
+        29.3,
+        42.28,
+        66.2,
+        88.1,
+        27.56,
+        1.04,
+        4.38
+      ],
+      [
+        38.52,
+        34.03,
+        48.22,
+        68.8,
+        87.19,
+        27.56,
+        0.42,
+        3.44
+      ]
+    ],
+    "2": [
+      [
+        26.34,
+        20.88,
+        50.58,
+        7.57
+      ],
+      [
+        29.33,
+        27.1,
+        52.6,
+        8.3
+      ],
+      [
+        28.52,
+        24.77,
+        54.2,
+        6.59
+      ],
+      [
+        31.15,
+        27.55,
+        55.47,
+        10.42
+      ],
+      [
+        31.98,
+        28.33,
+        58.97,
+        8.63
+      ],
+      [
+        34.4,
+        31.89,
+        60.5,
+        10.8
+      ],
+      [
+        31.29,
+        30.12,
+        54.14,
+        9.6
+      ],
+      [
+        34.5,
+        31.38,
+        61.53,
+        10.6
+      ],
+      [
+        7.47,
+        10.09,
+        10.87,
+        1.46
+      ],
+      [
+        16.03,
+        17.7,
+        24.3,
+        6.1
+      ],
+      [
+        10.04,
+        11.19,
+        14.53,
+        4.4
+      ],
+      [
+        11.12,
+        12.44,
+        16.71,
+        4.2
+      ],
+      [
+        11.7,
+        13.26,
+        20.21,
+        1.64
+      ],
+      [
+        18.4,
+        18.8,
+        31.4,
+        5.0
+      ],
+      [
+        21.3,
+        16.99,
+        41.46,
+        5.46
+      ],
+      [
+        23.0,
+        19.82,
+        40.92,
+        8.25
+      ]
+    ],
+    "3": [
+      [
+        49.07,
+        31.15
+      ],
+      [
+        45.76,
+        28.73
+      ],
+      [
+        47.35,
+        26.69
+      ]
+    ],
+    "4": [
+      [
+        57.97,
+        55.15,
+        80.8,
+        92.04,
+        48.0,
+        9.58,
+        10.31,
+        29.49,
+        57.03,
+        9.71
+      ],
+      [
+        57.27,
+        52.94,
+        79.6,
+        92.12,
+        44.59,
+        9.6,
+        13.4,
+        27.55,
+        55.47,
+        10.42
+      ],
+      [
+        57.9,
+        53.2,
+        81.2,
+        92.2,
+        47.7,
+        10.32,
+        14.67,
+        29.4,
+        58.2,
+        11.8
+      ]
+    ],
+    "5": [
+      [
+        48.0,
+        59.0,
+        57.0,
+        61.0,
+        79.0
+      ],
+      [
+        52.5,
+        53.0,
+        51.5,
+        53.5,
+        69.0
+      ],
+      [
+        44.0,
+        47.0,
+        45.0,
+        50.5,
+        63.0
+      ]
+    ],
+    "6": [
+      [
+        48.06,
+        71.0,
+        47.31,
+        63.4
+      ],
+      [
+        48.44,
+        56.2,
+        46.95,
+        46.6
+      ],
+      [
+        49.12,
+        48.8,
+        45.57,
+        32.6
+      ],
+      [
+        46.52,
+        42.2,
+        43.89,
+        33.8
+      ]
+    ],
+    "7": [
+      [
+        70.6,
+        69.4,
+        71.0
+      ],
+      [
+        53.4,
+        55.2,
+        56.2
+      ],
+      [
+        50.8,
+        52.2,
+        48.8
+      ],
+      [
+        44.0,
+        45.2,
+        42.2
+      ]
+    ],
+    "8": [
+      [
+        45.7,
+        38.24,
+        68.2,
+        87.79,
+        41.04,
+        10.3,
+        6.7,
+        20.88,
+        37.38,
+        7.57
+      ],
+      [
+        57.27,
+        52.94,
+        79.6,
+        92.12,
+        44.59,
+        9.6,
+        13.4,
+        27.55,
+        55.47,
+        10.42
+      ],
+      [
+        56.27,
+        52.56,
+        79.2,
+        92.56,
+        43.56,
+        9.9,
+        13.2,
+        28.14,
+        54.75,
+        10.31
+      ],
+      [
+        51.95,
+        50.0,
+        78.0,
+        89.08,
+        44.74,
+        12.1,
+        14.6,
+        28.33,
+        51.8,
+        8.63
+      ],
+      [
+        61.67,
+        60.66,
+        82.0,
+        94.09,
+        48.89,
+        13.3,
+        15.4,
+        31.38,
+        61.53,
+        10.6
+      ],
+      [
+        65.53,
+        61.19,
+        81.6,
+        93.89,
+        49.24,
+        13.2,
+        15.2,
+        32.29,
+        61.83,
+        10.88
+      ]
+    ]
+  },
+  "figures": {
+    "1": [
+      [
+        "SuperGPQA",
+        20.88,
+        27.55,
+        31.9
+      ],
+      [
+        "Math avg.|数学均分",
+        42.58,
+        49.07,
+        15.2
+      ],
+      [
+        "MMLU-Pro",
+        50.58,
+        55.47,
+        9.7
+      ]
+    ],
+    "3": [
+      [
+        16.77,
+        27.39,
+        27.15,
+        25.05,
+        25.15
+      ],
+      [
+        32.71,
+        39.19,
+        39.2,
+        37.03,
+        38.27
+      ],
+      [
+        42.58,
+        48.06,
+        48.44,
+        49.07,
+        46.52
+      ]
+    ],
+    "4": [
+      [
+        [
+          42.58,
+          48.06,
+          48.44,
+          49.07
+        ],
+        [
+          48.99,
+          50.55,
+          51.34,
+          49.62
+        ]
+      ],
+      [
+        [
+          48.64,
+          52.39,
+          53.24,
+          53.62
+        ],
+        [
+          53.15,
+          54.92,
+          55.62,
+          56.84
+        ]
+      ]
+    ]
+  },
   "pages": [
     {
-      "type": "text", "chapter": "研究问题", "title": "出行便利如何衡量",
-      "summary": "站点多的地方，通勤时间就更短吗？",
-      "paragraphs": [
-        "站点数量反映供给，进站客流反映使用情况。要知道乘客节省了多少时间，还需比较同一条线路提速前后的行程。",
-        "以下分别看五个区的站点数量、一天中的客流变化，以及五条公交线路的早高峰用时。"
+      "chapter": 0,
+      "title": "R-Zero",
+      "summary": "Self-Evolving Reasoning LLM from Zero Data|零训练数据下推理语言模型的自我进化",
+      "note": "Fig. 1   ·   Qwen3-4B. Percentages are relative gains over the base model.|图 1   ·   Qwen3-4B，百分数为相对基础模型的增幅。",
+      "copy": [
+        "How the two roles evolve|两个角色如何共同进化",
+        "External training data|外部训练数据",
+        "Qwen3-4B scores|Qwen3-4B 得分"
       ]
     },
     {
-      "type": "rank", "chapter": "站点与客流", "title": "各区轨道交通站点数",
-      "summary": "东区有 28 座车站，比西区多 5 座，比北区多 16 座。",
-      "unit": "座", "note": "示例数据　每个圆代表一座车站，换乘站只计一次。",
-      "rows": [["东区",28],["西区",23],["中区",19],["南区",16],["北区",12]]
+      "chapter": 0,
+      "title": "Absolute Zero and the role of execution|Absolute Zero 如何验证答案",
+      "summary": "One model proposes and solves code tasks. A Python executor checks both the tasks and the answers.|同一个模型出题和解题，Python 执行器既检查题目是否有效，也验证答案。",
+      "note": "Zhao et al. (2025)   ·   Fig. 4, §§2–3. P is a program, I an input and O an output.|Zhao 等（2025） ·  图 4，第 2–3 节。P 为程序，I 为输入，O 为输出。",
+      "copy": [
+        [
+          "Abduction|溯因",
+          "Find an input that produces the given output.|给定程序和输出，找出可行的输入。"
+        ],
+        [
+          "Deduction|演绎",
+          "Predict the output for a given input.|给定程序和输入，推断运行结果。"
+        ],
+        [
+          "Induction|归纳",
+          "Infer a program from input–output examples.|从输入输出样例归纳程序。"
+        ],
+        "AZR beat human-data baselines on the combined math and coding average. It still needs an environment that can verify answers.|在数学和编程任务的综合均分上，AZR 超过了使用人工数据的基线。它仍依赖能验证答案的执行环境。"
+      ]
     },
     {
-      "type": "trend", "chapter": "站点与客流", "title": "工作日和周末的客流",
-      "summary": "工作日早晚各有一个高峰，周末客流在下午四点达到峰值。",
-      "note": "示例数据　每两小时观测一次进站客流，单位为千人次。",
-      "unit": "千人次", "max": 100, "focus": 6,
-      "ticks": ["06:00","08:00","10:00","12:00","14:00","16:00","18:00","20:00","22:00"],
-      "rows": [["工作日",[14,86,42,36,31,48,94,53,23]],["周末",[8,21,39,47,56,69,60,42,14]]]
+      "chapter": 0,
+      "title": "How the Challenger and Solver co-evolve|出题者和解题者如何共同进化",
+      "summary": "The models take turns training with GRPO. A vote among sampled answers replaces the external verifier.|两个模型交替用 GRPO 训练，以多次采样的投票结果代替外部验证。",
+      "note": "Fig. 2   ·   §§2–3. Each question gets 10 samples. The most frequent answer supplies the pseudo-label.|图 2   ·   第 2–3 节。每题采样 10 次，出现次数最多的答案作为伪标签。",
+      "copy": [
+        "Reward uncertainty and penalize repeated questions.|奖励有分歧的问题，惩罚重复出题。",
+        "Keep questions with 3–7 votes for the leading answer.|保留得票最高的答案获得 3 至 7 票的问题。",
+        "The leading answer’s vote share measures how often the Solver agrees with itself.|最高得票率反映答案的一致程度，不能直接衡量正误。"
+      ]
     },
     {
-      "type": "share", "chapter": "出行方式", "title": "出行方式的十年变化",
-      "summary": "十年间，公共交通占比上升 14 个百分点，小汽车占比下降 14 个百分点。",
-      "note": "示例数据　每行表示当年全部出行，各类占比合计为 100%。",
-      "categories": ["公共交通","骑行","步行","小汽车"],
-      "rows": [["2015",[24,12,22,42]],["2020",[31,15,19,35]],["2025",[38,16,18,28]]]
+      "chapter": 1,
+      "title": "Math scores rise across four backbones|四个基础模型的数学均分都提高了",
+      "summary": "Qwen3-4B gains 7.36 points over its base model. Removing either the repetition penalty or filtering lowers scores.|Qwen3-4B 的数学均分提高了 7.36 分。取消重复惩罚或难度筛选，数学和通用推理得分都会下降。",
+      "note": "Tables 1 & 3   ·   Qwen3-4B math averages differ in the paper. Table 1 reports 49.93 and Table 3 reports 49.07.|表 1、表 3   ·   论文两处报告的 Qwen3-4B 数学均分不同，表 1 为 49.93，表 3 为 49.07。",
+      "copy": [
+        "Why OctoThinker?|为什么选用 OctoThinker？",
+        "Llama and Qwen respond differently to reasoning RL. OctoThinker prepares a model for RL with math texts, then reasoning, question answering and instruction data.|Llama 和 Qwen 对推理强化学习的反应不同。OctoThinker 先用数学语料，再用推理、问答和指令数据做中期训练，为后续强化学习做准备。",
+        "Wang et al. (2025)  ·  OctoThinker"
+      ]
     },
     {
-      "type": "change", "chapter": "公交提速", "title": "公交提速后的通勤时间",
-      "summary": "五条线路的通勤时间都缩短了。滨江线节省 14 分钟，降幅最大。",
-      "note": "示例数据　早高峰全程平均用时，每个小点代表一分钟。",
-      "labels": ["提速前","提速后","节省时间"], "unit": "分钟",
-      "rows": [["滨江线",51,37],["大学城线",46,35],["高新线",54,45],["环城线",36,30],["湖畔线",41,38]]
+      "chapter": 1,
+      "title": "Does math training transfer to other tasks?|数学训练能迁移到其他任务吗？",
+      "summary": "All four models improve on general reasoning. Broadening the curriculum helps the 8B model more consistently.|四个模型的通用推理均分都高于基础模型。放宽出题范围后，8B 模型在三项测试中都有进步。",
+      "note": "Tables 2 & 8   ·   MMLU-Pro base scores differ between the two tables. Each view uses the values in its source table.|表 2、表 8   ·   两表的 MMLU-Pro 基础模型得分不同，各视图保留原表数值。",
+      "copy": [
+        "Beyond math prompts|放宽出题范围",
+        "The Challenger can now ask about logic and common sense. Qwen3-8B gains on all three tests. Qwen3-4B improves only on SuperGPQA.|允许出题者生成逻辑题、常识题等。Qwen3-8B 的三项得分全部提高，Qwen3-4B 只有 SuperGPQA 得分上升。"
+      ]
     },
     {
-      "type": "table", "chapter": "公交提速", "title": "五条线路的提速幅度",
-      "summary": "滨江线用时减少约 27%，湖畔线减少约 7%。",
-      "note": "示例数据　缩短比例按提速前的用时计算，百分比保留一位小数。",
-      "columns": ["线路","提速前（分钟）","提速后（分钟）","节省（分钟）","缩短比例"],
-      "rows": [["滨江线",51,37,14,"27.5%"],["大学城线",46,35,11,"23.9%"],["高新线",54,45,9,"16.7%"],["环城线",36,30,6,"16.7%"],["湖畔线",41,38,3,"7.3%"]],
-      "highlights": [[0,4],[4,4]]
+      "chapter": 1,
+      "title": "AIME reveals uneven gains|均分提高，AIME 表现却有升有降",
+      "summary": "Qwen3-8B beats its base model on both exams but trails Absolute Zero on each.|Qwen3-8B 在两届考试中都超过基础模型，但两项得分都低于 Absolute Zero。",
+      "note": "Table 1   ·   Scores by year. The frozen Challenger baseline trains only the Solver.|表 1   ·   按年份对比。冻结出题者的基线只训练解题者。",
+      "copy": [
+        "Qwen3-4B falls from 10.30 to 9.60 on AIME25. OctoThinker-8B drops from 1.56 to 0.42.|在 AIME25 上，Qwen3-4B 从 10.30 降到 9.60，OctoThinker-8B 从 1.56 降到 0.42。",
+        "OctoThinker-3B stays at 0.00 on AIME24. Qwen3-8B trails Absolute Zero by 3.00 points.|在 AIME24 上，OctoThinker-3B 仍为 0.00。Qwen3-8B 比 Absolute Zero 低 3.00 分。",
+        "How much freedom should the Challenger have when it designs the curriculum?|设计训练课程时，应该让出题者有多大的自由？"
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "Larger models peak later in training|模型越大，峰值出现得越晚",
+      "summary": "The three Qwen3 models peak at steps 15, 30 and 45. By step 60, all three score below their best checkpoint.|三个 Qwen3 模型分别在第 15、30、45 步达到峰值。到第 60 步，三者得分都低于各自的峰值。",
+      "note": "Fig. 3   ·   Mean math score at 15-step intervals. Orange rings mark the best observed checkpoints.|图 3   ·   每 15 步测一次数学均分。橙圈标出各模型实测得分最高的检查点。",
+      "copy": [
+        "After the peak|峰值之后",
+        "The 1.7B model rebounds slightly after step 45. The 4B model loses 2.55 points in its last interval.|1.7B 模型在第 45 步之后略有回升。4B 模型在最后 15 步下降了 2.55 分。",
+        "Possible causes|可能的原因",
+        "The authors point to noisier labels and repeated training on model outputs. These runs cannot isolate the cause.|作者推测伪标签噪声增多、反复使用自产数据可能导致模型退化。仅凭这些曲线还无法确定原因。"
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "Harder questions and less reliable labels|问题越来越难，伪标签也越来越不可靠",
+      "summary": "The same Solver does worse on later questions. The models peak at different levels of label accuracy.|同一个解题者在后期题集上的准确率更低。不同模型达到性能峰值时，伪标签准确率也不同。",
+      "note": "Tables 5 & 7   ·   Two different evaluators provide the reference answers. Compare values within each table.|表 5、表 7   ·   两组参考答案由不同模型提供，应在各表内部比较。",
+      "copy": [
+        "GPT-4o as the reference|以 GPT-4o 为参照",
+        "200 questions sampled at each of three checkpoints|在三个检查点各抽取 200 道题",
+        "The step-15 Solver falls from 59.0% to 47.0%. Agreement between pseudo-labels and GPT-4o falls from 79.0% to 63.0%.|固定第 15 步的解题者，准确率从 59.0% 降至 47.0%。伪标签与 GPT-4o 的一致率从 79.0% 降至 63.0%。",
+        "Gemini as the reference|以 Gemini 为参照",
+        "Pseudo-label accuracy at each checkpoint|各检查点的伪标签准确率",
+        "At their respective peaks, 0.6B reaches 70.6% agreement and 4B only 48.8%. Label quality alone cannot explain when scores start falling.|在各自的性能峰值，0.6B 的伪标签准确率为 70.6%，4B 仅为 48.8%。标签质量难以单独解释得分何时开始下降。"
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "Two models sustain gains for longer|分开训练让提升持续了更久",
+      "summary": "Separate parameters yield a later, higher peak and more accurate pseudo-labels at every measured step.|出题者和解题者使用独立参数时，峰值更高、出现更晚，四个检查点的伪标签准确率也都更高。",
+      "note": "Table 6   ·   Qwen3-4B. At step 45 this table reports 49.12, while Fig. 3 reports 49.07.|表 6   ·   Qwen3-4B。第 45 步的得分在本表为 49.12，在图 3 为 49.07。",
+      "copy": [
+        "The two-model run peaks at 49.12 in step 45. The shared model peaks at 47.31 in step 15.|双模型在第 45 步达到 49.12 分，共享参数模型在第 15 步达到 47.31 分。",
+        "At step 45 the gap is 16.2 percentage points. The authors suspect shared biases lead to overconfidence. That explanation remains untested.|第 45 步的准确率相差 16.2 个百分点。作者推测，共享偏差会让模型过度自信，机制尚未验证。"
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "R-Zero as a mid-training step|用 R-Zero 做中期训练，再用人工标注数据",
+      "summary": "Compared with human labels alone, the best checkpoints gain 2.35 points for 4B and 3.69 for 8B.|相比直接在人工标注数据上训练，先用 R-Zero 的最佳检查点让 4B 多得 2.35 分，8B 多得 3.69 分。",
+      "note": "Fig. 4 & Table 4   ·   Dashed lines mark the human-only baseline. The table compares mixed training with each source alone.|图 4、表 4   ·   虚线为仅用人工标注的基线。下表将混合训练与单一来源训练比较。",
+      "copy": [
+        "The authors find that training in sequence beats mixing. They suspect mixing reduces noise but weakens the signal from human labels.|作者报告，分阶段训练的效果好于混合训练。他们推测，混合数据减轻噪声的同时也削弱了人工监督信号。"
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "What does R-Zero teach us about RSI?|递归自我改进能借鉴什么？",
+      "summary": "Can recursive self-improvement sustain the gains that R-Zero gets from its own questions and answers?|R-Zero 能用自己生成的问题和答案提高推理能力。如何让这种提升在多轮训练中持续，仍是一个开放问题。",
+      "note": "Discussion   ·   Research questions from the presenter.|讨论   ·   汇报者提出的研究问题。",
+      "copy": [
+        [
+          "Freedom and rules|自由度与规则",
+          "Could MetaHarness adapt the curriculum and training rules? Could local updates, specialist models and routing reduce degradation?|MetaHarness 能否调整课程和训练规则？局部更新、专家模型和路由能否减缓退化？"
+        ],
+        [
+          "External evidence|外部信息与环境",
+          "How far should we take “zero data”? Could agents build environments that produce verifiable answers?|系统必须坚持零外部数据吗？智能体能否构建可验证的环境，从中获得可靠的参考答案？"
+        ],
+        [
+          "An evolving evaluator|评价体系如何演化",
+          "How can model judgment, LLM verifiers and environmental evidence work together? Can tests evolve while keeping standards consistent?|怎样结合模型判断、语言模型验证器与环境证据？超越固定基准后，如何保持评价标准一致？"
+        ],
+        [
+          "Play, test, or both?|自博弈还是测试？",
+          "How should fixed goals guide the choice of challenges? Can curricula, rules, environments and tests evolve together and check one another?|固定目标的反馈应如何引导自主选题？课程、规则、环境和评价体系能否共同演化、相互校验？"
+        ]
+      ]
     }
   ]
 }
@@ -66,6 +731,7 @@
   --ctp-latte-teal:#179299;
   --ctp-latte-mauve:#8839ef;
   --ctp-latte-peach:#fe640b;
+  --ctp-latte-red:#d20f39;
   --ctp-latte-text:#4c4f69;
   --ctp-latte-subtext0:#6c6f85;
   --ctp-latte-overlay0:#9ca0b0;
@@ -84,10 +750,6 @@
   --ctp-light-peach:#fde1cf;
 }
 </style>
-<script>
-// The charts read the same offline palette as the page styles.
-const ctp = name => getComputedStyle(document.documentElement).getPropertyValue('--ctp-'+name).trim();
-</script>
 <style>
 *{box-sizing:border-box}
 html{touch-action:pan-y pinch-zoom}
@@ -99,12 +761,6 @@ h1{font:400 3.6cqw/var(--title-line) var(--song);margin:0;width:fit-content;posi
 h1:before{content:"";position:absolute;z-index:-1;top:0;left:-.12em;height:.48em;width:1.46em;background:var(--accent);opacity:.62;transition:width .14s ease-out}
 h1:hover::before{width:2.2em}
 p{font:400 1.46cqw/1.62 var(--body);margin:.92cqw 0 0}
-#chart{position:absolute;top:29%;left:50%;transform:translateX(-50%);overflow:visible;touch-action:pinch-zoom}
-#chart:is([data-type="rank"],[data-type="share"]){left:47.5%}
-#chart[data-type="rank"]{top:33%}
-#chart[data-type="share"]{top:35%}
-.data,.context{transition:opacity .14s ease-out}
-#chart.reading .data:not(.on):not(.peak),#chart.reading .context{opacity:.85}
 text{font:400 20px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
 .small{font-size:18px;fill:var(--ctp-latte-subtext0)}
 .name,.value{font:400 24px var(--song)}
@@ -123,12 +779,6 @@ footer{position:absolute;inset:auto var(--side) var(--edge);color:var(--ctp-latt
 .marker{transition:transform .135s cubic-bezier(.2,.85,.3,1)}
 .inverse{transition:opacity .1s;pointer-events:none}
 .inverse text{fill:white;font-weight:700}
-.track{transition:fill .11s,stroke .11s,opacity .11s}
-.on .dot,.peak .dot{fill:var(--c)}
-#chart[data-type="trend"] .dot{transition:fill .1s,stroke .1s,stroke-width .1s}
-#chart[data-type="trend"] .on .dot{paint-order:stroke fill;stroke:var(--pink);stroke-width:7;fill:var(--core)}
-.on .bar{fill-opacity:1}
-.bar{fill-opacity:.73;transition:fill-opacity .1s}
 @media(prefers-reduced-motion:reduce){*,:before{transition:none!important}}
 @media print{nav{display:none}main{width:100vw;print-color-adjust:exact}}
 [hidden]{display:none!important}
@@ -137,11 +787,6 @@ h1 a,.toc a{color:inherit;text-decoration:none}
 .toc a{display:block;isolation:isolate;position:relative;font:400 1.61cqw/1.7 var(--body);padding:.35em 1.2em .5em 0}
 .toc a:before{content:'';position:absolute;z-index:-1;top:.43em;left:-.14em;height:.54em;width:1.5em;background:var(--chapter);opacity:.64;transition:width .15s}
 .toc a:is(:hover,:focus-visible):before{width:calc(100% - .85em)}
-main[data-kind="toc"] header{right:55%;top:12%}
-main[data-kind="toc"] h1:before{display:none}
-main:is([data-kind="text"],[data-kind="toc"]) p,.prose p{font:400 1.61cqw/1.82 var(--body)}
-.prose{position:absolute;top:31%;left:7%;width:62%}
-.prose p{margin:0 0 1.4em}
 .sheet{position:absolute;isolation:isolate;left:7%;top:28%;width:86%}
 .sheet table{border-collapse:collapse;width:100%;font:400 1.34cqw/1.4 var(--body);font-variant-numeric:tabular-nums;touch-action:pinch-zoom}
 .sheet :is(td,th){text-align:center;padding:.91cqw .65cqw;font-weight:400;transition:opacity .12s}
@@ -152,6 +797,98 @@ main:is([data-kind="text"],[data-kind="toc"]) p,.prose p{font:400 1.61cqw/1.82 v
 .reader{position:absolute;left:0;top:0;pointer-events:none;z-index:-1;background:var(--pink);opacity:.68;transition:transform .1s ease-out,width .1s,translate .12s}
 .sheet table.reading td:not(.lit):not(.focus){opacity:.85}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+@font-face{font-family:SongSC;src:local("SourceHanSerifSC-Regular"),local("思源宋体");font-weight:400}
+body{--body:SongSC,"思源宋体","Source Han Serif SC","Songti SC",SimSun,serif;--sans:MiSans,"MiSans Normal",Arial,"Microsoft YaHei",sans-serif;--song:"华文中宋",STZhongsong,"Songti SC",SimSun,serif;--muted:var(--ctp-latte-text);--gold:var(--ctp-mocha-yellow);display:grid;min-height:100dvh;align-items:center}
+html:lang(en) body{--song:Georgia,"Times New Roman",serif;--body:Georgia,"Times New Roman",serif}
+main{margin:auto;flex:none;overflow:hidden}
+h1{white-space:nowrap}
+h1:hover:before,h1:focus-within:before{width:calc(100% + .21em)}
+header{z-index:1;pointer-events:none}
+header h1,header p{pointer-events:auto}
+header p{line-height:1.48;max-width:100%}
+html:lang(en) header p{font-size:1.57cqw}
+main[data-page="1"] h1{font-size:5.05cqw;line-height:1.16}
+main[data-page="1"] header p{font:400 2.1cqw/1.35 var(--body);margin-top:.58cqw;width:60cqw}
+main[data-page="1"] header{max-width:68cqw}
+.byline{margin-top:.85cqw;font:400 1.3cqw/1.4 var(--sans);color:var(--muted);white-space:pre-wrap}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{border:0;margin:0;padding:0;background:none;cursor:pointer}
+a:focus-visible,button:focus-visible,table:focus-visible,.plot:focus-visible{outline:.13cqw solid var(--ctp-latte-blue);outline-offset:.26cqw}
+.toc{right:7%;top:8.6%;row-gap:.75cqw;column-gap:1.9cqw;grid-template-columns:auto auto}
+.toc a{font:400 1.37cqw/1.3 var(--body);padding:.25em .3em .32em 0}
+.toc a::before{top:.21em}
+.toc a:is(:hover,:focus-visible)::before{width:100%}
+.toc small{font:400 .98cqw var(--sans);color:var(--ctp-latte-text);padding-left:.54em}
+#lang,.toggle{color:var(--ctp-latte-text);font:400 1.11cqw/1.4 var(--sans);padding:.38em 0;white-space:nowrap}
+#lang{position:absolute;top:var(--edge);right:var(--side);z-index:2}
+main[data-page="1"] #lang{top:24.3%}
+#lang:hover,.toggle:hover,footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.24em;text-decoration-color:var(--accent);text-decoration-thickness:.13em}
+#body{position:absolute;inset:0}
+.box{position:absolute}
+h2,h3{margin:0;font:400 1.76cqw/1.29 var(--song)}
+h3{font-size:1.58cqw}
+.box p{font-size:1.48cqw;line-height:1.5;text-wrap:pretty;margin:0}
+.box p+p,.box h2+p,.box h3+p{margin-top:.83cqw}
+.box .note{font:400 1.14cqw/1.5 var(--sans);color:var(--muted)}
+.box .large{font:400 1.75cqw/1.5 var(--body)}
+.box .compact{font:400 1.34cqw/1.44 var(--body)}
+.headline{display:flex;align-items:center;justify-content:space-between}
+.swash{width:fit-content;isolation:isolate;position:relative}
+.swash:before{content:"";position:absolute;top:.03em;left:-.1em;height:.49em;width:1.6em;opacity:.69;background:var(--mark,var(--accent));z-index:-1;transition:width .15s ease-out}
+.swash:hover:before{width:calc(100% + .19em)}
+.sheet{left:auto;top:auto;position:relative;width:100%}
+.sheet table{line-height:1.17;white-space:nowrap}
+.sheet :is(td,th){padding:.47cqw .34cqw;vertical-align:middle}
+.sheet :is(td,th):first-child{text-align:left;padding-left:0}
+.sheet :is(td,th):last-child{padding-right:0}
+.sheet table span{display:inline-block}
+.sheet td:not(:first-child){font-family:SongSC,"Source Han Serif SC","Times New Roman",var(--body)}
+text.focusNum,text.gain{font-variant-numeric:lining-nums tabular-nums}
+.sheet th{color:var(--ctp-latte-text);font-size:1.28cqw}
+.sheet.dense :is(td,th){padding-top:.145cqw;padding-bottom:.145cqw;line-height:1.06}
+.sheet.dense :is(td,th):nth-child(2){text-align:left}
+.sheet.dense tbody tr:nth-child(4n+1):not(:first-child) td{padding-top:.79cqw}
+.sheet.dense th{padding-bottom:.66cqw}
+.sheet.slim :is(td,th){padding-top:.37cqw;padding-bottom:.37cqw}
+.sheet.relaxed :is(td,th){padding-top:.77cqw;padding-bottom:.77cqw}
+.sheet.wide table{font-size:1.29cqw}
+.sheet.wide th{font-size:1.18cqw}
+.sheet.wide :is(td,th){padding-left:.2cqw;padding-right:.2cqw}
+.sheet.pair td:nth-child(2){text-align:left}
+.sheet tr td.positive{color:var(--ctp-latte-teal)}
+.sheet tr td.negative{color:var(--ctp-latte-red)}
+.focus span:before{inset:3% 47% 47% -.09em}
+.focus.target span:before{transform:translate(88%,84%)}
+.sheet.dense td:nth-child(2),.sheet.pair td:nth-child(2){font-family:var(--body)}
+.sheet .reader{transition:transform .1s ease-out,width .1s,height .1s,translate .1s}
+text.num,text.focusNum{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.box svg{display:block;width:100%;overflow:visible;touch-action:pinch-zoom}
+.plot{cursor:crosshair}
+text{font-size:20px;fill:var(--ink);font-family:var(--sans)}
+text.label{font:400 24px var(--song)}
+text.heavy{font:400 30px var(--song)}
+text.formula{font:400 27px "Cambria Math","Times New Roman",serif}
+.box p.formula{font:400 1.62cqw "Cambria Math","Times New Roman",serif}
+text.math{font:italic 29px Georgia,"Times New Roman",serif}
+text.focusNum{font:400 26px var(--song)}
+text.hint{font-size:18px;fill:var(--muted)}
+text.axis{font-size:17px;fill:var(--muted)}
+text.num{font-size:19px}
+text.mini{font-size:17px}
+text.gain{font:400 24px var(--song);fill:var(--ctp-latte-teal)}
+text.tick{font-size:18px}
+text.tick.hot{fill:white;font-weight:700}
+text.readout{font-weight:600}
+.follow{transition:transform .135s cubic-bezier(.2,.85,.3,1),opacity .1s;pointer-events:none}
+.dotpoint{transition:fill .1s,stroke .1s,stroke-width .1s,r .1s}
+.plot circle:not(.dotpoint){transition:opacity .1s}
+footer{color:var(--ctp-latte-text);display:flex;gap:1.35em;align-items:baseline;width:79cqw;white-space:pre-wrap;transition:opacity .13s}
+footer a{color:var(--ctp-latte-text);white-space:nowrap}
+main:has(.paging.open) footer{opacity:.07;pointer-events:none}
+.pager button.chosen{color:var(--ink)}
+.paging.open .pager button.chosen{color:white}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+
 </style>
 <main>
 <!-- 合肥地区等高线由 AWS Terrain Tiles (Terrarium z10) 平滑概化。https://registry.opendata.aws/terrain-tiles/ -->
@@ -161,36 +898,20 @@ main:is([data-kind="text"],[data-kind="toc"]) p,.prose p{font:400 1.61cqw/1.82 v
 </defs>
 <use href="#terrain" opacity=".077"/>
 </svg>
+
 <header><h1></h1><p></p></header>
+<button id="lang" type="button"></button>
 <div class="toc" hidden></div>
-<section class="prose" hidden></section>
-<div class="sheet" hidden></div>
-<svg id="chart"  role="group" tabindex="0"></svg>
-<footer><span></span></footer>
-<nav class="paging" aria-label="翻页"><div class="pager"><span aria-hidden="true"></span></div></nav>
+<section id="body"></section>
+<footer></footer>
+<nav class="paging" aria-label="Pages"><div class="pager"><span aria-hidden="true"></span></div></nav>
 </main>
 <script>
-// 参考 Lieflat Charts（躺在废墟里）G5、F2、F7、F12 的编码方式，按本模板重新绘制。
-const model=JSON.parse(document.getElementById('deck').textContent);
-document.title=model.title;
-const examples=[{type:'toc',title:model.title,summary:model.subtitle},...model.pages];
-const chapters=[...new Set(model.pages.map(p=>p.chapter))];
-const plots={rank:[rank,1088,368],trend:[trend,1152,432],share:[share,1024,320],change:[change,1088,400]};
+'use strict';
+const ctp = name => getComputedStyle(document.documentElement).getPropertyValue('--ctp-'+name).trim();
+const model=JSON.parse(document.getElementById('deck').textContent),examples=model.pages;
 const colors=[ctp('mocha-blue'),ctp('mocha-teal'),ctp('mocha-mauve'),ctp('mocha-peach')],pink=ctp('mocha-red'),ink=ctp('mocha-base');
-const one=s=>document.querySelector(s),svg=one('#chart'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
-function node(type,attrs={},parent=svg){
- const n=document.createElementNS(svg.namespaceURI,type);
- for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
- parent.append(n);return n;
-}
-function text(x,y,value,cls='name',anchor='start',parent=svg){
- const n=node('text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'central'},parent);
- n.textContent=value;return n;
-}
-function circle(x,y,r,color,w=5,parent=svg,fill='white'){
- return node('circle',{cx:x,cy:y,r,stroke:color,'stroke-width':w,fill},parent);
-}
-function animate(el,frames,ms=120){if(!reduce.matches)el.animate(frames,{duration:ms,easing:'ease-out'})}
+const one=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 function pointerAxis(value,anchors,mouse,cap=8){
  if(!mouse)return value;
  const i=anchors.findIndex(t=>t>=value);
@@ -236,161 +957,6 @@ function pullBand(width){
 }
 
 // 焦点只沿数据对应的方向移动。标签和原始数据始终保留。
-function focusRows(stops,groups,labels,update=null,home=-1){
- const horizontal=home>=0,axis=snapAxis();
- groups.forEach(g=>g.classList.add('data'));
- // 滑块只移动裁切窗口，白字和底下的标签同位，折返时也不会提前变色。
- const clip=node('clipPath',{id:'sliderClip'},node('defs'));
- const mark=node('rect',{class:'marker'},clip);
- const layer=node('g',{class:'inverse','aria-hidden':true,'clip-path':'url(#sliderClip)',opacity:0});
- node('rect',{x:-20,y:-20,width:'110%',height:'115%',fill:pink},layer);
- const copies=labels.map(n=>layer.appendChild(n.cloneNode(true)));
- const width=Math.ceil(Math.max(...copies.map(n=>n.getComputedTextLength())))+30;
- const height=horizontal?34:42;
- mark.setAttribute('width',width);mark.setAttribute('height',height);
- let active=-1;
- function read(i,pull=0){
-  if(i>=0){
-   const x=horizontal?stops[i]-width/2:0;
-   const y=(horizontal?Number(labels[i].getAttribute('y')):stops[i])-height/2;
-   const shift=pull*4;
-   if(active===-1)mark.style.transition='none';
-   mark.style.transform='translate('+(x+(horizontal?shift:0))+'px,'+(y+(horizontal?0:shift))+'px)';
-   if(active===-1){getComputedStyle(mark).transform;mark.style.transition=''}
-  }
-  if(i===active)return;
-  groups[active]?.classList.remove('on');groups[i]?.classList.add('on');
-  layer.setAttribute('opacity',i<0?0:1);active=i;update?.(i);
- }
- function clear(){svg.classList.remove('reading');axis.reset();read(home)}
- clear();
- svg.onpointermove=svg.onpointerdown=e=>{
-  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-  const v=horizontal?p.x:p.y;
-  if(v<stops[0]-46||v>stops.at(-1)+52)return clear();
-  svg.classList.add('reading');
-  read(...axis.at(pointerAxis(v,stops,e.pointerType==='mouse'),stops));
- };
- svg.onpointerleave=svg.onpointercancel=svg.onblur=clear;
- svg.onkeydown=e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='Escape'){clear();svg.blur();return}
-  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
-  svg.classList.add('reading');
-  e.preventDefault();read(...axis.reset(Math.min(stops.length-1,Math.max(0,active+(e.key==='ArrowDown'?1:-1)))));
- };
-}
-function rank({rows,unit}){
- const y=rows.map((_,i)=>34+i*75),max=Math.max(...rows.map(r=>r[1])),step=818/Math.max(1,max-1);
- const groups=rows.map(([name,n],i)=>{
-  const c=colors[0],g=node('g',{style:'--c:'+c});
-  text(15,y[i],name,'name','start',g);
-  for(let k=0;k<n;k++){
-   const dot=circle(134+k*step,y[i],Math.min(9,step*.3),c,5,g);
-   dot.setAttribute('class','dot track');
-  }
-  text(134+Math.max(0,n-1)*step+37,y[i],n+' '+unit,'value','start',g);
-  return g;
- });
- focusRows(y,groups,groups.map(g=>g.querySelector('text')));
-}
-// 读数点用同色系下一档做圆心。圆心覆盖描边的内半边，粉圈向外生长。
-const pointRamps = Object.fromEntries(['blue','teal','mauve','peach'].map(name=>[
- name,[ctp('latte-'+name),ctp('mocha-'+name),ctp('light-'+name),'#ffffff']
-]));
-const seriesAliases = {
- [ctp('mocha-base')]:pointRamps.blue[0],
- '#16283b':pointRamps.blue[0], '#3979b5':pointRamps.blue[0], '#369b82':pointRamps.teal[0]
-};
-function pointCore(color){
- const hex=String(color).toLowerCase();
- const key=seriesAliases[hex]||hex;
- for(const ramp of Object.values(pointRamps)){
-  const i=ramp.indexOf(key);
-  if(i>=0)return ramp[Math.min(i+1,ramp.length-1)]
- }
- return color
-}
-// 两个点靠得太近时在纵坐标的中垂位置裁切，原数据位置不变。重合时各占半圆。
-function sharePointSpace(svg,pairs,make){
- let id=0;
- const serial=document.querySelectorAll('svg').length;
- const defs=make(svg,'defs',{});
- for(const pair of pairs){
-  if(pair.length!==2)continue;
-  const [a,b]=pair.slice().sort((u,v)=>u.y-v.y);
-  if(b.y-a.y>=25)continue;
-  const mid=(a.y+b.y)/2;
-  for(const [i,q] of [a,b].entries()){
-   const name='point-clip-'+serial+'-'+(++id);
-   const clip=make(defs,'clipPath',{id:name,clipPathUnits:'userSpaceOnUse'});
-   make(clip,'rect',{x:q.x-18,y:mid+(i?0:-40),width:36,height:40});
-   for(const item of q.marks)if(item)item.setAttribute('clip-path','url(#'+name+')')
-  }
- }
-}
-
-function trend({seriesColors,rows,ticks,max,unit,focus=ticks.length-1}){
- const xs=ticks.map((_,i)=>73+i*808/(ticks.length-1)),y=v=>354-v*326/max;
- for(let i=0;i<=4;i++)text(33,y(i*max/4),+(i*max/4).toFixed(2),'small','end');
- const labels=ticks.map((t,i)=>text(xs[i],405,t,'small','middle'));
- const groups=xs.map(()=>node('g')),readings=[];
- rows.forEach(([name,values],k)=>{
-  const c=seriesColors?.[k]||[ctp('latte-blue'),ctp('latte-teal')][k];
-  node('polyline',{class:'context',points:values.map((v,i)=>xs[i]+','+y(v)).join(' '),fill:'none',stroke:c,'stroke-width':k?5:3,'stroke-linejoin':'round'});
-  values.forEach((v,i)=>{
-   const dot=circle(xs[i],y(v),8,c,3,groups[i]);
-   dot.style.setProperty('--core',pointCore(c));
-   dot.style.setProperty('--c',c);dot.setAttribute('class','track dot');
-  });
-  circle(957,119+k*110,9,c,4);
-  text(984,119+k*110,name);
-  readings.push(text(984,163+k*110,'','value'));
- });
- const time=text(945,47,'','name');
- groups.forEach((g,i)=>{g.append(labels[i]);svg.append(g)});
- sharePointSpace(svg,groups.map(g=>Array.from(g.querySelectorAll('circle'),a=>({x:a.cx.baseVal.value,y:a.cy.baseVal.value,marks:[a]}))),(p,t,a)=>node(t,a,p));
- groups[focus].classList.add('peak');
- function show(i){
-  const j=i<0?focus:i;
-  time.textContent=ticks[j];animate(time,[{opacity:.85},{opacity:1}]);
-  readings.forEach((n,k)=>{n.textContent=rows[k][1][j]+' '+unit;animate(n,[{opacity:.85},{opacity:1}])});
- }
- focusRows(xs,groups,labels,show,focus);
-}
-function share({rows,categories}){
- const y=rows.map((_,i)=>95+i*94);
- categories.forEach((name,i)=>{const x=122+i*226;node('rect',{x,y:6,width:24,height:24,fill:colors[i]});text(x+37,18,name)});
- const groups=rows.map(([year,values],i)=>{
-  const g=node('g');text(15,y[i],year,'name','start',g);
-  let x=122;
-  values.forEach((v,k)=>{
-   const width=v*9;
-   node('rect',{x,y:y[i]-28,width,height:56,fill:colors[k],class:'bar'},g);
-   text(x+width/2,y[i],v+'%','value','middle',g);x+=width;
-  });return g;
- });
- focusRows(y,groups,groups.map(g=>g.querySelector('text')));
-}
-function change({rows,labels,unit}){
- const values=rows.flatMap(r=>r.slice(1)),lo=Math.min(...values),hi=Math.max(...values);
- const x=v=>265+(v-lo)*580/Math.max(hi-lo,1),y=rows.map((_,i)=>89+i*70);
- circle(209,17,10,colors[3]);text(236,17,labels[0],'small');
- circle(377,17,10,colors[3],5,svg,colors[3]);text(404,17,labels[1],'small');
- text(1076,17,labels[2],'small','end');
- const groups=rows.map(([name,a,b],i)=>{
-  const c=colors[3],g=node('g',{style:'--c:'+c});
-  text(15,y[i],name,'name','start',g);
-  text(x(b)-29,y[i],b,'name','end',g);
-  text(x(a)+29,y[i],a,'name','start',g);
-  for(let j=0;j<a-b;j++)circle(x(b)+(x(a)-x(b))*(j+1)/(a-b+1),y[i],4,c,1,g,c);
-  circle(x(a),y[i],10,c,5,g);
-  circle(x(b),y[i],10,c,5,g,c);
-  text(1076,y[i],(a-b)+' '+unit,'value','end',g);
-  return g;
- });
- focusRows(y,groups,groups.map(g=>g.querySelector('text')));
-}
 function gridMotion(){
  const horizontal=snapAxis(),vertical=snapAxis();
  return {horizontal,vertical,reset(){horizontal.reset();vertical.reset()}};
@@ -398,15 +964,7 @@ function gridMotion(){
 function element(host,tag,value){
  const el=document.createElement(tag);el.textContent=value??'';host.append(el);return el;
 }
-const toc=one('.toc'),sheetHost=one('.sheet'),prose=one('.prose');
-chapters.forEach((name,k)=>{
- const link=element(toc,'a',name);
- link.href='#'+(examples.findIndex(t=>t.chapter===name)+1);
- link.style.setProperty('--chapter',colors[k%colors.length]);
-});
-let resetTable=null;
-addEventListener('resize',()=>resetTable?.());
-function renderTable(page){
+function renderTable(page,sheetHost){
  const table=element(sheetHost,'table'),head=table.createTHead().insertRow(),body=table.createTBody();
  for(const h of page.columns)element(head,'th',h).scope='col';
  page.rows.forEach((values,r)=>{
@@ -455,11 +1013,11 @@ function renderTable(page){
   }
  }
  table.tabIndex=0;
- table.setAttribute('aria-label',one('h1').textContent);
+ table.setAttribute('aria-label',page.caption||one('h1').textContent);
  function follow(e){
   const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('td,th');
   if(!hit||!table.contains(hit)){clear();return}
-  const base=table.getBoundingClientRect(),scale=1376/base.width;
+  const base=table.getBoundingClientRect(),scale=1600/canvas.getBoundingClientRect().width;
   // Collapse the printed value and the space for the pointer tip into one
   // stable target. Apply both thresholds in the gap between adjacent targets.
   const em=parseFloat(getComputedStyle(table).fontSize);
@@ -492,7 +1050,7 @@ function renderTable(page){
  }
  function clear(){motion.reset();read(null)}
  table.onpointermove=table.onpointerdown=follow;
- table.onpointerleave=table.onpointercancel=table.onblur=clear;
+ table.onpointerleave=e=>{if(e.pointerType!=='touch')clear()};table.onpointercancel=table.onblur=clear;
 
  table.onfocus=e=>{if(table.matches(':focus-visible')&&!active)read(rows[0].cells[1])};
  table.onkeydown=e=>{
@@ -506,34 +1064,426 @@ function renderTable(page){
  };
  return clear;
 }
-function renderPage(t){
- const kind=t.type,main=one('main'),h=one('h1');
- main.dataset.kind=kind;
- main.style.setProperty('--accent',colors[chapters.indexOf(t.chapter)%colors.length]||colors[0]);
- h.replaceChildren();
- if(kind==='toc')h.textContent=t.title;
- else{
-  const home=element(h,'a',t.title);
-  home.href='#1';home.setAttribute('aria-label',t.title+'，返回目录');
- }
- one('header p').textContent=t.summary||'';
- one('footer span').textContent=t.note??model.note??'';
- resetTable=null;
- for(const el of [prose,sheetHost,svg])el.replaceChildren();
- toc.hidden=kind!=='toc';prose.hidden=kind!=='text';sheetHost.hidden=kind!=='table';
- const plot=plots[kind];
- svg.toggleAttribute('hidden',!plot);
- if(kind==='text')for(const line of t.paragraphs)element(prose,'p',line);
- else if(kind==='table')resetTable=renderTable(t);
- else if(plot){
-  const [draw,width,height]=plot;
-  svg.setAttribute('aria-label',t.title+'。'+(t.summary||''));
-  svg.setAttribute('viewBox','0 0 '+width+' '+height);
-  svg.style.width=width/16+'cqw';svg.style.height=height/16+'cqw';
-  svg.classList.remove('reading');svg.dataset.type=kind;draw(t);
- }
- animate(plot?svg:kind==='table'?sheetHost:kind==='toc'?toc:prose,[{opacity:.85},{opacity:1}],140);
+const root=one('#body'),tables=model.tables,figures=model.figures,models=model.models,bench=model.benchmarks,methods=model.methods;
+const n2=n=>Number(n).toFixed(2),n1=n=>Number(n).toFixed(1),pct=n=>n1(n)+'%';
+const blue=ctp('latte-blue'),teal=ctp('latte-teal'),violet=ctp('latte-mauve'),orange=ctp('latte-peach'),sub=ctp('latte-text');
+let zh=true,detail=0,clean=[],pageData,copy;
+const L=s=>typeof s==='string'?(s.split('|')[zh?1:0]??s):s;
+const dim=v=>v/16+'cqw';
+function add(host,tag,text='',cls=''){
+ const el=element(host,tag,L(text));if(cls)el.className=cls;return el
 }
+function box(x,y,w,cls=''){
+ const el=add(root,'div','','box '+cls);Object.assign(el.style,{left:dim(x),top:dim(y),width:dim(w)});return el
+}
+function heading(x,y,w,title,tab=0){
+ const g=box(x,y,w,'headline');add(g,'h2',title);
+ if(tab)toggle(g,tab);return g
+}
+function para(x,y,w,text,cls=''){return add(box(x,y,w),'p',text,cls)}
+function words(x,y,w,title,body,cls=''){
+ const g=box(x,y,w);add(g,'h2',title,'swash');add(g,'p',body,cls);return g
+}
+function toggle(g,k){
+ const b=add(g,'button',detail?'←  Overview|←  返回概览':'Full table '+k+'  ↗|完整表格 '+k+'  ↗','toggle');
+ b.onclick=e=>{showDetail(detail?0:k);if(e.detail===0)one('.toggle')?.focus({preventScroll:true})};return b;
+}
+function showDetail(id){detail=id;renderPage(examples[current])}
+function changeLanguage(){zh=!zh;renderPage(examples[current])}
+one('#lang').onclick=changeLanguage;
+function table(x,y,w,columns,rows,highlights=[],cls='',caption=''){
+ const host=add(box(x,y,w),'div','','sheet '+cls);
+ clean.push(renderTable({columns:columns.map(L),rows:rows.map(row=>row.map(L)),highlights,caption:L(caption)},host));
+ return host.querySelector('table')
+}
+function shape(host,tag,attrs){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,val] of Object.entries(attrs))n.setAttribute(key,val);
+ host.append(n);return n
+}
+function graphic(x,y,w,h,aria,plot=false){
+ const n=shape(box(x,y,w),'svg',{viewBox:'0 0 '+w+' '+h,'aria-label':L(aria),role:plot?'group':'img',class:plot?'plot':'diagram'});
+ if(plot)n.tabIndex=0;
+ return n
+}
+function label(g,x,y,s,cls='label',a='middle',color){
+ const n=shape(g,'text',{x,y,class:cls,'dominant-baseline':'central','text-anchor':a});
+ n.textContent=L(s);if(color)n.style.fill=color;return n
+}
+function rect(g,x,y,width,height,fill,opacity=1){return shape(g,'rect',{x,y,width,height,fill,opacity})}
+function dot(g,cx,cy,r,stroke,fill='white',sw=2.8){return shape(g,'circle',{cx,cy,r,stroke,fill,'stroke-width':sw})}
+function path(g,d,stroke=ink,sw=2,dash=''){return shape(g,'path',{d,stroke,fill:'none','stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':dash||'none'})}
+function arrow(g,x,y,X,Y,color=sub,dash='',sw=2){
+ const a=Math.atan2(Y-y,X-x),u=10*Math.cos(a),v=10*Math.sin(a);
+ path(g,'M'+x+' '+y+'L'+X+' '+Y,color,sw,dash);
+ path(g,'M'+(X-u-.5*v)+' '+(Y-v+.5*u)+'L'+X+' '+Y+'L'+(X-u+.5*v)+' '+(Y-v-.5*u),color,sw)
+}
+function swash(g,x,y,s,c=colors[0],cls='heavy',a='middle'){
+ const n=label(g,x,y,s,cls,a),r=n.getBBox();
+ const m=rect(g,r.x-3,r.y-1,r.width+6,r.height*.43,c,.6);g.insertBefore(m,n);return n
+}
+function legend(g,x,y,title,color){
+ path(g,'M'+x+' '+y+'h31',color,3.3);dot(g,x+15,y,4.5,color,color,1);label(g,x+42,y,title,'hint','start')
+}
+function bindAxis(g,stops,home,draw,clear,keep=false){
+ const move=snapAxis();let index=home;
+ function set(i,d=0){index=i;draw(i,d)}
+ function reset(){move.reset();if(!keep){index=home;clear()}}
+ function follow(e){
+  if(e.pointerType==='touch'&&!e.isPrimary)return;
+  const r=g.getBoundingClientRect(),x=(e.clientX-r.left)*g.viewBox.baseVal.width/r.width;
+  set(...move.at(pointerAxis(x,stops,e.pointerType==='mouse'),stops))
+ }
+ g.onpointerdown=g.onpointermove=follow;
+ g.onpointerleave=e=>{if(e.pointerType!=='touch')reset()};g.onpointercancel=g.onblur=reset;
+ g.onfocus=()=>{if(g.matches(':focus-visible'))set(index)};
+ g.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();g.blur();return}
+  if(!/^Arrow/.test(e.key))return;
+  e.preventDefault();e.stopPropagation();move.reset();
+  set(Math.max(0,Math.min(stops.length-1,index+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1))))
+ };
+}
+function renderPage(t){
+ clean.splice(0).forEach(f=>f());root.replaceChildren();copy=t.copy;pageData=t;
+ canvas.dataset.page=current+1;canvas.style.setProperty('--accent',colors[t.chapter]);
+ document.documentElement.lang=zh?'zh-CN':'en';document.title=current?'R-Zero · '+L(t.title):model.title;
+ const lang=one('#lang');lang.textContent=zh?'English':'中文';lang.title=zh?'切换至英文 (L)':'Switch to Chinese (L)';
+ const h=one('h1'),p=one('header p'),toc=one('.toc');h.replaceChildren();p.textContent=L(t.summary);one('.byline')?.remove();
+ if(current){const a=add(h,'a',t.title);a.href='#1';a.title=L('Contents|目录')}
+ else{h.textContent=L(t.title);add(one('header'),'div',model.authors,'byline')}
+ toc.hidden=!!current;toc.replaceChildren();
+ if(!current)model.chapters.forEach((title,i)=>{
+  const first=examples.findIndex((q,j)=>j&&q.chapter===i)+1;
+  const a=add(toc,'a',title);a.style.setProperty('--chapter',colors[i]);
+  a.href='#'+first;add(a,'small',String(first).padStart(2,'0'))
+ });
+ const footer=one('footer');footer.replaceChildren();
+ const source=current===1?'Absolute Zero':'R-Zero';
+ const a=add(footer,'a',source+'  ↗');a.href=model.sources[source];a.target='_blank';a.rel='noopener noreferrer';
+ add(footer,'span',t.note);
+ numbers.forEach((b,j)=>b.setAttribute('aria-label',(zh?'第 '+(j+1)+' 页 ':'Page '+(j+1)+' ')+L(examples[j].title)));
+ if(detail)fullTable(detail);
+ else [cover,azr,method,averages,averages,aime,scaling,reliability,sharing,human,discussion][current]();
+}
+function discussion(){
+ copy.forEach(([title,s],i)=>{
+  const g=words(112+(i%2)*720,255+Math.floor(i/2)*269,625,title,s);
+  g.style.setProperty('--mark',colors[i]);g.firstElementChild.style.fontSize='2.04cqw';g.lastElementChild.style.fontSize='1.58cqw';
+ })
+}
+addEventListener('resize',()=>clean.forEach(f=>f()));
+
+function cover(){
+ heading(112,306,710,copy[0]);heading(924,306,564,copy[2]);
+ const g=graphic(112,355,700,224,'Challenger and Solver co-evolution|出题者与解题者的共同进化');
+ const positions=[185,400,644];
+ const top=45,btm=163;
+ label(g,4,104,'Base|基础模型','label','start');
+ arrow(g,zh?105:67,98,146,top,sub);arrow(g,zh?105:67,110,146,btm,sub);
+ [top,btm].forEach((y,k)=>{
+  const color=k?colors[1]:colors[0];
+  for(const [j,x] of positions.entries()){
+   const r=25+j*3;
+   dot(g,x,y,r,color,color,0);
+   label(g,x,y,(k?'S':'C')+['₁','₂','ₙ'][j],'math');
+   if(j===0)arrow(g,x+35,y,positions[1]-38,y);
+   if(j===1){path(g,'M441 '+y+'H496',sub);label(g,521,y-5,'…','heavy');arrow(g,548,y,601,y)}
+  }
+ });
+ for(const x of positions)arrow(g,x,86,x,121,blue,'5 5',2.4);
+ arrow(g,221,147,360,68,teal,'',2.4);arrow(g,441,147,603,68,teal,'',2.4);
+ label(g,175,104,'Tasks|训练题','hint','end',blue);
+ label(g,295,135,'Reward|奖励','hint','start',teal);
+ label(g,230,210,'C   Challenger|C   出题者','hint','middle',blue);
+ label(g,465,210,'S   Solver|S   解题者','hint','middle',teal);
+ const t=table(112,595,700,[copy[1],'Tasks|题目','Solutions|答案'],[
+  ['RLVR & SFT','Required|需要','Required|需要'],['Label-free RL|无标签强化学习','Required|需要','—'],['R-Zero','—','—']
+ ],[[2,0]],'slim',copy[1]);
+ t.rows[0].cells[0].style.width='48%';
+ const v=graphic(907,365,580,406,copy[2],true);
+ [[74,'Base|基础模型',ctp('latte-surface0')],[294,'R-Zero',blue]].forEach(([x,s,c])=>{rect(v,x,6,20,17,c);label(v,x+31,14,s,'hint','start')});
+ const steps=[107,290,473],sets=[];
+ const y=n=>354-n*4.65;
+ path(v,'M18 354H570',ctp('latte-overlay0'),1.35);
+ for(const [i,[name,base,ours,gain]] of figures[1].entries()){
+  const group=shape(v,'g',{});sets.push(group);
+  for(const [j,u] of [base,ours].entries()){
+   const x=steps[i]+(j?34:-34);rect(group,x-29,y(u),58,354-y(u),j?blue:ctp('latte-surface0'));
+   label(group,x,y(u)-18,n2(u),'num');
+  }
+  label(group,steps[i],y(ours)-55,'+'+n1(gain)+'%','gain');
+  label(group,steps[i],385,name,'label')
+ }
+ const wash=rect(v,0,368,166,35,pink,0);v.insertBefore(wash,sets[0]);wash.setAttribute('class','follow');
+ const show=(i,d)=>{wash.style.opacity=1;wash.style.transform='translateX('+(steps[i]-83+d*6)+'px)';
+ sets.forEach((a,j)=>{a.lastChild.style.fill=i===j?'white':ink;a.lastChild.style.fontWeight=i===j?'700':'400'})};
+ bindAxis(v,steps,0,show,()=>{wash.style.opacity=0;sets.forEach(a=>{a.lastChild.style.fill=ink;a.lastChild.style.fontWeight='400'})})
+}
+function azr(){
+ const g=graphic(112,242,1376,234,'Absolute Zero self-play loop|Absolute Zero 自博弈流程');
+ const xs=[107,444,842,1240];
+ swash(g,xs[0],102,'AZR',colors[0]);label(g,xs[0],145,'One model|同一模型','hint');
+ swash(g,xs[3],102,'Joint update|联合更新',colors[2]);label(g,xs[3],145,'Both rewards|两类奖励','hint');
+ for(const i of [0,1]){
+  const y=i?180:40,c=i?teal:blue;
+  arrow(g,184,i?134:77,303,y,c);
+  label(g,221,y+(i?12:-14),i?'Solve|解题':'Propose|出题','hint','middle',c);
+  swash(g,444,y,i?'Verify answer|验证答案':'Validate task|验证题目',colors[i],'label');
+  arrow(g,564,y,695,y,c,'6 6');
+  label(g,842,y,i?'Accuracy reward|正确性奖励':'Learnability reward|可学性奖励','label');
+  arrow(g,990,y,1115,i?135:76,c,'6 6')
+ }
+ path(g,'M444 66V96Q444 108 432 108H214',sub,1.8);arrow(g,230,108,192,108,sub);
+ label(g,321,88,'Valid tasks|有效题目','hint');
+ label(g,526,109,'Python executor|Python 执行器','hint','middle',sub);
+ const formulas=[['O = P(','?',')'],['','?',' = P(I)'],['O = ','?','(I)']];
+ copy.slice(0,3).forEach(([title,desc],i)=>{
+  const x=112+i*469;
+  const z=graphic(x,504,421,57,title);
+  label(z,0,25,title,'heavy','start');const a=formulas[i],start=224;
+  const x0=start+label(z,start,25,a[0],'math','start').getComputedTextLength();
+  rect(z,x0+2,7,29,35,colors[i],.78);label(z,x0+16,24,'?','math');label(z,x0+32,25,a[2],'math','start');
+  para(x,577,405,desc,'compact')
+ });
+ para(112,701,1360,copy[3])
+}
+function method(){
+ const g=graphic(112,235,1376,251,'Alternating GRPO updates|交替进行 GRPO 更新');
+ for(const i of [0,1]){
+  const y=39+125*i;
+  label(g,0,y,'0'+(i+1),'heavy','start',sub);
+  const role=(j)=>j?'Solver|解题者':'Challenger|出题者';
+  const state=(j)=>i===j?'Update|更新':'Frozen|冻结';
+  for(const j of [0,1]){
+   const x=j?660:184;
+   if(i===j)swash(g,x,y,role(j),colors[j]);else label(g,x,y,role(j),'heavy','middle',sub);
+   label(g,x,y+39,state(j),'hint','middle',i===j?teal:sub)
+  }
+  arrow(g,307,y,545,y,sub);label(g,426,y-24,'Questions|题目','hint');
+  arrow(g,755,y,938,y,sub);label(g,845,y-24,'10 answers|10 次回答','hint');
+  label(g,1136,y,i?'Vote and filter|投票并筛选':'Estimate uncertainty|估计不确定性','label');
+  label(g,1136,y+40,i?'GRPO  →  Solver|GRPO  →  更新解题者':'GRPO  →  Challenger|GRPO  →  更新出题者','hint','middle',teal)
+ }
+ path(g,'M1296 39h24q24 0 24 24v77q0 24 -24 24h-8',sub,2);
+ arrow(g,1312,164,1297,164,sub);
+ path(g,'M1136 220v10q0 13 -14 13H81q-13 0 -13 -13V52q0 -13 13 -13h5',sub,1.8,'6 7');
+ arrow(g,86,39,zh?116:102,39,sub);
+ heading(112,525,604,'Uncertainty reward|不确定性奖励');
+ para(112,585,640,copy[0],'compact');
+ para(112,631,645,copy[1],'compact');
+ para(112,689,655,'∣ p̂ − 0.5 ∣ ≤ δ     (δ = 0.25)','compact formula');para(112,737,655,copy[2],'note');
+ const v=graphic(827,507,655,253,'Vote count and uncertainty reward|得票数与不确定性奖励',true);
+ const xs=Array.from({length:10},(_,i)=>35+i*64);
+ label(v,5,16,'r = 1 − 2 ∣ p̂ − 0.5 ∣','formula','start');
+ const res=label(v,640,16,'','formula','end',teal);
+ const wash=rect(v,-24,183,48,35,pink);wash.setAttribute('class','follow');
+ const bars=[],ticks=[];
+ xs.forEach((x,i)=>{
+  const val=1-Math.abs(i+1-5)/5;
+  bars.push(rect(v,x-17,173-val*112,34,Math.max(2,val*112),i>=2&&i<7?colors[1]:ctp('latte-surface0')));
+  ticks.push(label(v,x,200,String(i+1),'tick'))
+ });
+ const bottom=label(v,4,240,'','hint','start');
+ const status=label(v,642,240,'','hint','end');
+ function set(i,d=0){
+  const n=i+1;wash.style.transform='translateX('+(xs[i]+5*d)+'px)';
+  res.textContent='p̂ = '+n1(n/10)+'     ·     r = '+n1(1-Math.abs(n-5)/5);
+  ticks.forEach((t,j)=>{t.classList.toggle('hot',j===i);bars[j].style.fill=j===i?blue:j>=2&&j<7?colors[1]:ctp('latte-surface0')});
+  bottom.textContent=L('Votes for the leading answer|最高票数')+'   '+n+' / 10';
+  status.textContent=L(i>=2&&i<7?'Keep question|保留题目':'Discard question|舍弃题目');status.style.fill=i>=2&&i<7?teal:ctp('latte-red')
+ }
+ set(4);bindAxis(v,xs,4,set,()=>{},true)
+}
+
+const modelLabel='Backbone|模型',stepLabel='Step|训练步',steps=[15,30,45,60];
+const checkPoint=(n)=>zh?'第 '+n+' 步':'Step '+n;
+function averages(){
+ const math=current===3,id=math?1:2,m=tables[id],values=models.map((model,i)=>m.slice(i*4,i*4+4).map(a=>a[0]));
+ heading(112,227,1376,math?'Mean score across seven math benchmarks|七项数学测试的平均分':'Mean score across three general reasoning benchmarks|三项通用推理测试的平均分',id);
+ const rows=values.map((a,i)=>[models[i],...a.map(n2),'+'+n2(a[3]-a[0])]);
+ const t=table(112,286,1376,[modelLabel,...methods,'Gain over base|相对基础模型增分'],rows,rows.map((r,i)=>[i,4]),'',pageData.title);
+ [...t.tBodies[0].rows].forEach(r=>r.lastChild.className='positive');
+ if(math){
+  heading(112,541,670,'Qwen3-4B ablations|Qwen3-4B 消融实验');
+  table(112,601,664,['Method|训练方式','Math|数学','General|通用推理'],tables[3].map((a,i)=>[['R-Zero','No repetition penalty|取消重复惩罚','No filtering|取消难度筛选'][i],...a.map(n2)]),[[0,1],[0,2]],'','Ablations|消融实验');
+  const g=words(870,541,618,copy[0],copy[1],'compact');add(g,'p',copy[2],'note')
+ }else{
+  heading(112,526,815,'What changes with a broader prompt?|放宽出题范围后，得分如何变化？',8);
+  const ids=[1,2,4,5];
+  table(112,580,816,['Qwen3','Prompt|出题范围',...bench.slice(7)],ids.map((id,j)=>[j%2?'':j===0?'4B':'8B',j%2?'Broader|不限数学':'Math|仅数学',...tables[8][id].slice(7).map(n2)]),[[1,2],[3,2],[3,3],[3,4]],'pair slim','Prompt comparison|提示词对比');
+  words(1010,526,478,copy[0],copy[1])
+ }
+}
+function fullTable(id){
+ const name={1:'Mathematical reasoning|数学推理',2:'General reasoning|通用推理',8:'Math and broader prompts|数学与开放出题',6:'Separate and shared parameters|独立参数与共享参数'}[id];
+ heading(112,224,1376,(zh?'表 ':'Table ')+id+'   ·   '+L(name),id);
+ if(id===1||id===2){
+  const dat=tables[id],cols=[modelLabel,'Method|训练方式','Avg.|均分',...(id===1?bench.slice(0,7):bench.slice(7))];
+  const rows=dat.map((r,i)=>[i%4===0?models[i/4]:'',methods[i%4],...r.map(n2)]);
+  const hi=rows.flatMap((r,i)=>i%4===3?[[i,2]]:[]);
+  if(current===5)hi.splice(0,hi.length,[0,8],[3,8],[5,8],[5,9],[7,8],[7,9],[8,9],[11,9],[12,8],[15,8]);
+  table(112,274,1376,cols,rows,hi,'dense',name);
+ }else if(id===8){
+  const rows=tables[8].map((r,i)=>[['4B · Base|4B · 基础模型','4B · Math|4B · 仅数学','4B · Broader|4B · 不限数学','8B · Base|8B · 基础模型','8B · Math|8B · 仅数学','8B · Broader|8B · 不限数学'][i],...r.map(n2)]);
+  table(112,327,1376,['Qwen3',...bench],rows,[[2,8],[5,8],[5,9],[5,10]],'wide relaxed',name);
+  para(112,712,1345,'The broader prompt removes the math-only restriction. The Challenger may still generate math questions.|开放出题时去掉了只出数学题的限制，出题者依然可以生成数学题。')
+ }else if(id===6){
+  table(112,335,1376,[stepLabel,'Two · score|双模型得分','Two · accuracy|双模型标签准确率','Shared · score|共享模型得分','Shared · accuracy|共享模型标签准确率'],tables[6].map(([a,b,c,d],i)=>[steps[i],n2(a),pct(b),n2(c),pct(d)]),[[2,1],[0,3],[2,2],[2,4]],'relaxed',name);
+  para(112,660,1320,copy[1])
+ }
+}
+function aime(){
+ for(let i=0;i<2;i++){
+  const x=112+i*721;
+  heading(x,239,655,'AIME '+(2025-i),i?1:0);
+  const rows=models.map((m,k)=>[m,...tables[1].slice(4*k,4*k+4).map(r=>n2(r[6+i]))]);
+  table(x,311,655,[modelLabel,'Base|训练前','AZR','Frozen C|冻结出题者','R-Zero'],rows,i?[[1,2],[1,4],[2,1],[2,4]]:[[0,1],[0,4],[1,2],[1,4],[3,1],[3,4]],'relaxed','AIME '+(2025-i));
+  para(x,601,629,copy[i]);
+ }
+ para(112,735,1376,copy[2],'large')
+}
+function reliability(){
+ const widths=[755,536],xs=[112,951];
+ for(let i=0;i<2;i++){
+  heading(xs[i],254,widths[i],copy[3*i]);para(xs[i],311,widths[i],copy[3*i+1],'note');
+  para(xs[i],648,widths[i],copy[3*i+2])
+ }
+ const a=tables[5].map((r,i)=>[checkPoint(steps[i]),...r.map(pct)]);
+ table(112,378,755,['Questions|题集','Base|基础','S 15','S 30','S 45','Labels|伪标签'],a,[[0,2],[2,2],[0,5],[2,5]],'relaxed',copy[0]);
+ para(112,595,752,'S 15, S 30 and S 45 denote Solver checkpoints.|S 15、S 30 和 S 45 分别指三个训练步的解题者。','note');
+ const b=tables[7].map((r,i)=>[checkPoint(steps[i]),...r.map(pct)]);
+ table(951,378,536,[stepLabel,'0.6B','1.7B','4B'],b,[[0,1],[1,2],[2,3]],'',copy[3]);
+ para(951,595,536,'Yellow marks each model’s best math checkpoint.|黄色标出各模型数学成绩最高的检查点。','note')
+}
+
+// Series share the same step positions. A linked pair reads both models at the same step.
+// 读数点用同色系下一档做圆心。圆心覆盖描边的内半边，粉圈向外生长。
+const pointRamps = Object.fromEntries(['blue','teal','mauve','peach'].map(name=>[
+ name,[ctp('latte-'+name),ctp('mocha-'+name),ctp('light-'+name),'#ffffff']
+]));
+const seriesAliases = {
+ [ctp('mocha-base')]:pointRamps.blue[0],
+ '#16283b':pointRamps.blue[0], '#3979b5':pointRamps.blue[0], '#369b82':pointRamps.teal[0]
+};
+
+function pointCore(color){
+ const hex=String(color).toLowerCase();
+ const key=seriesAliases[hex]||hex;
+ for(const ramp of Object.values(pointRamps)){
+  const i=ramp.indexOf(key);
+  if(i>=0)return ramp[Math.min(i+1,ramp.length-1)]
+ }
+ return color
+}
+// 两个点靠得太近时在纵坐标的中垂位置裁切，原数据位置不变。重合时各占半圆。
+function sharePointSpace(svg,pairs,make){
+ let id=0;
+ const serial=document.querySelectorAll('svg').length;
+ const defs=make(svg,'defs',{});
+ for(const pair of pairs){
+  if(pair.length!==2)continue;
+  const [a,b]=pair.slice().sort((u,v)=>u.y-v.y);
+  if(b.y-a.y>=25)continue;
+  const mid=(a.y+b.y)/2;
+  for(const [i,q] of [a,b].entries()){
+   const name='point-clip-'+serial+'-'+(++id);
+   const clip=make(defs,'clipPath',{id:name,clipPathUnits:'userSpaceOnUse'});
+   make(clip,'rect',{x:q.x-18,y:mid+(i?0:-40),width:36,height:40});
+   for(const item of q.marks)if(item)item.setAttribute('clip-path','url(#'+name+')')
+  }
+ }
+}
+
+function plot(x,y,w,h,values,ticks,ys,colorset,opts={}){
+ const g=graphic(x,y,w,h,opts.name||pageData.title,true);
+ const xl=opts.narrow?83:93,xr=w-(opts.narrow?54:69),top=opts.narrow?24:36,low=h-60;
+ const yy=v=>low-(v-ys[0])/(ys.at(-1)-ys[0])*(low-top);
+ const xs=ticks.map((_,i)=>xl+i*(xr-xl)/(ticks.length-1));
+ ys.forEach((t,i)=>{
+  path(g,'M'+(xl-20)+' '+yy(t)+'H'+(xr+22),i?ctp('latte-mantle'):ctp('latte-overlay0'),i?1.05:1.45,i?'3 6':'');
+  label(g,xl-51,yy(t),t,'axis','end')
+ });
+ if(opts.baseline!=null)path(g,'M'+(xl-17)+' '+yy(opts.baseline)+'H'+(xr+20),ctp('latte-overlay0'),1.8,'5 6');
+ const gx=shape(g,'g',{class:'follow',opacity:0});
+ path(gx,'M0 12V'+(low+6),pink,2,'5 5');
+ rect(gx,-52,h-39,104,34,pink);
+ const labels=ticks.map((t,i)=>label(g,xs[i],h-22,t,'tick'));
+ const marks=[];
+ values.forEach((series,k)=>{const c=colorset[k];  path(g,series.map((v,i)=>(i?'L':'M')+xs[i]+' '+yy(v)).join(''),c,opts.narrow?3.1:3.8);});
+ values.forEach((series,k)=>{
+  const c=colorset[k],peak=series.indexOf(Math.max(...series));
+
+  const grp=series.map((v,i)=>{
+   const best=i===peak&&opts.peaks?.includes(k);
+   const x=xs[i],y=yy(v);
+   const peakRing=best?dot(g,x,y,10.6,orange,'white',3.7):null;
+   const a=dot(g,x,y,best?5.1:5.7,c,c,1);a.setAttribute('class','dotpoint');
+   const off=opts.below?.includes(k)?(opts.narrow?24:28):(opts.narrow?-25:-30);
+   const text=label(g,x,y+off,opts.format?opts.format(v):n2(v),opts.narrow?'num':'focusNum','middle',c);
+   a.setAttribute('paint-order','stroke fill');return {best,a,text,c,x,y,peakRing,core:pointCore(best?orange:c)}
+  });
+  marks.push(grp)
+ });
+ sharePointSpace(g,xs.map((_,i)=>marks.map(row=>({x:row[i].x,y:row[i].y,marks:[row[i].a,row[i].peakRing]}))),shape);
+ function paint(i,d=0){
+  gx.style.opacity=i<0?0:1;
+  if(i>=0)gx.style.transform='translateX('+(xs[i]+d*6)+'px)';
+  labels.forEach((a,j)=>a.classList.toggle('hot',i===j));
+  marks.forEach(group=>group.forEach(({best,a,text,c,peakRing,core},j)=>{
+   const on=i===j;
+   if(peakRing)peakRing.style.opacity=on?'0':'1';
+   a.setAttribute('r',on?(best?9:7.2):(best?5.1:5.7));
+   a.setAttribute('stroke',on?pink:c);a.setAttribute('stroke-width',on?7:1);
+   a.setAttribute('fill',on?core:c);
+   text.classList.toggle('readout',on)
+  }))
+ }
+ return {g,xs,paint}
+}
+function synchronize(...views){
+ for(const {g,xs} of views)bindAxis(g,xs,xs.length-1,(i,d)=>views.forEach(v=>v.paint(i,d)),()=>views.forEach(v=>v.paint(-1)))
+}
+function scaling(){
+ heading(112,248,357,'Mean math score|数学平均分');
+ const l=graphic(479,242,530,55,'Qwen3');
+ ['0.6B','1.7B','4B'].forEach((v,i)=>legend(l,50+i*146,24,v,[blue,violet,teal][i]));
+ synchronize(plot(112,327,915,434,figures[3],['Base|基础',...steps.map(checkPoint)],[10,20,30,40,50],[blue,violet,teal],{peaks:[0,1,2]}));
+ words(1093,261,395,copy[0],copy[1]);words(1093,511,395,copy[2],copy[3])
+}
+function sharing(){
+ const l=graphic(112,213,1045,48,'R-Zero, Single-R-Zero');
+ legend(l,0,22,'R-Zero   ·   separate parameters|R-Zero   ·   两套独立参数',blue);
+ legend(l,405,22,'Single-R-Zero   ·   shared parameters|Single-R-Zero   ·   共享参数',violet);
+ toggle(box(1300,213,188,'headline'),6).style.marginLeft='auto';
+ const pieces=[];
+ for(let i=0;i<2;i++){
+  const x=112+i*719,title=i?'Pseudo-label accuracy (%)|伪标签准确率（%）':'Mean math score|数学平均分';
+  heading(x,282,652,title);
+  pieces.push(plot(x,345,654,289,[tables[6].map(r=>r[i]),tables[6].map(r=>r[i+2])],steps.map(checkPoint),i?[20,40,60,80]:[42,44,46,48,50],[blue,violet],{name:title,below:[1],format:i?n1:n2,peaks:i?[]:[0,1]}));
+  para(x,662,635,copy[i])
+ }
+ synchronize(...pieces)
+}
+function human(){
+ const l=graphic(112,201,1210,46,'R-Zero');
+ legend(l,0,18,'R-Zero only|仅 R-Zero',blue);legend(l,232,18,'R-Zero, then human labels|先 R-Zero，后人工标注',teal);
+ label(l,700,18,'Average score|平均得分','hint','start');
+ const pieces=[];
+ for(let i=0;i<2;i++){
+  const x=112+i*719,v=figures[4][i],title=i?'Qwen3-8B':'Qwen3-4B';
+  const g=heading(x,247,645,title);
+  const delta=n2(Math.max(...v[1])-v[1][0]);
+  const n=add(g,'h3',L('Best gain  +|最佳增分  +')+delta);n.style.color=teal;
+  pieces.push(plot(x,297,650,220,v,['Base|基础',...steps.slice(0,3).map(checkPoint)],i?[47,50,53,56,59]:[41,44,47,50,53],[blue,teal],{name:title,baseline:v[1][0],peaks:[1],below:[0],narrow:true}))
+ }
+ synchronize(...pieces);
+ const rows=tables[4].map((r,i)=>[['Human|人工','R-Zero','Mixed|混合'][i],...r.map(n2)]);
+ const hi=bench.map((b,i)=>[tables[4].map(r=>r[i]).indexOf(Math.max(...tables[4].map(r=>r[i]))),i+1]);
+ table(112,543,1376,['Data|训练数据',...bench],rows,hi,'slim wide','Mixed training|混合训练');
+ para(112,719,1376,copy[0],'compact')
+}
+
 let current=-1;
 const paging=one('.paging'),bar=one('.pager'),thumb=bar.querySelector('span');
 // 菜单随章节和页数自动重建。
@@ -631,20 +1581,20 @@ function select(i){
  current=i;preview(i,direction,old<0);
  numbers.forEach((b,j)=>b.setAttribute('aria-current',i===j?'page':'false'));
  const t=examples[i];
- renderPage(t);
+ detail=0;renderPage(t);
  const hash='#'+(i+1);
  if(location.hash!==hash)location.hash=hash;
 }
 function loadPage(){const n=Number(location.hash.slice(1));select(Number.isInteger(n)&&n>0&&n<=examples.length?n-1:0)}
 addEventListener('hashchange',loadPage);
 // 翻页只处理尚未被图表和控件接收的输入。
-const interactive=target=>target.closest('#chart,table,nav,button,a,input,textarea,select,[contenteditable]');
+const interactive=target=>target.closest('.plot,.diagram,table,nav,button,a,input,textarea,select,[contenteditable]');
 const modified=e=>e.altKey||e.ctrlKey||e.metaKey;
 const canvas=one('main');
 addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing||modified(e)||e.target.closest?.('input,textarea,select,[contenteditable]'))return;
- const key=e.key.toLowerCase();
- if(e.key==='Escape'){collapse();if(paging.contains(e.target))e.target.blur();return}
+ const key=e.key.toLowerCase();if(key==='l'){changeLanguage();return}
+ if(e.key==='Escape'){if(detail){showDetail(0);return}collapse();if(paging.contains(e.target))e.target.blur();return}
  if(e.key===' '&&e.target.closest?.('button,a'))return;
  let next;
  if(/^[1-9]$/.test(e.key)&&Number(e.key)<=examples.length)next=Number(e.key)-1;
@@ -674,7 +1624,7 @@ addEventListener('wheel',e=>{
 // 只在图外起手。触屏滑动和关闭页码条后的合成点击不能再次翻页。
 let swipe=null,skipClick=false;
 addEventListener('pointerdown',e=>{
- if(!e.isPrimary){swipe=null;skipClick=true;return}
+ if((e.pointerType==='touch'&&window.visualViewport?.scale>1.02)||e.isPrimary===false){swipe=null;skipClick=true;return}
  swipe=null;skipClick=false;
  if(paging.contains(e.target))return;
  if(expanded){skipClick=e.pointerType==='touch';collapse()}
