@@ -1,17 +1,34 @@
 ---
-name: interactive-html-templates
-description: 根据 R-Zero 双语演示和论文审阅看板，制作或修改可离线使用的 HTML 演示、交互图表及论文列表与详情页。
+name: fastener
+description: 制作或修改离线单文件 HTML 演示文稿、交互图表、双语论文演示和论文审阅看板。适合演示读数、编排指针、随行文字和高亮动效、组装多页讲稿或筛选并精读文献。
 ---
 
-# 交互式 HTML 模板
+# fastener
 
-先读[设计原则](references/design.md)。选一个接近目标的案例，复制到交付目录后修改。保留用户已有的内容、版式和交互。
+先确定读者要比较什么，或要完成哪一步操作。保留作者原题、术语、数据口径和限定条件。把观察结果与推测分开。已有文件优先原位修改，制作新文件时复制最接近的示例。
 
-- **演示**用 [R-Zero](examples/r-zero.html)。第 3 页展示投票与奖励，第 7 页比较峰值，第 9 页联动读图。数据在 `script#deck`，双语文案依次写作 `English|中文`。改动页序时同时检查绘图函数、章节入口和表格索引。
-- **看板**用[论文审阅](examples/papers.html)。`script#deck` 中每篇论文一条记录，`zh` 和 `en` 是题名，`cn` 和 `abstract` 是摘要，`refs` 记录分类与指标来源。换数据时同步更新分组、时间口径和浏览器存储键。
+| 文档 | 什么时候用 |
+| --- | --- |
+| [设计原则](references/design.md) | 决定信息取舍、分组、强调、动作由谁发起和读者如何操作 |
+| [约定](references/conventions.md) | 查版心、层次、字体、颜色、高亮、点径、响应范围、速度和节拍，交付前按改动范围检查 |
+| [组件使用方法](references/components.md) | 按分类选组件，填写数据和参数，组装、预览和导出 |
 
-正式内容以用户材料为准。核实数字、单位、来源与翻译，移除案例中的无关文字。用文本节点写入用户数据。保持单文件离线可用。
+## 制作流程
 
-交付前在小窗和全屏检查排版。演示要试翻页、双语切换和图表读数。看板要试搜索、筛选、详情返回、收藏和已审。说明未验证的设备或操作。
+1. 按问题选下面一份短配置。先读配置，不必通读生成的 HTML、底纹、题录或整套实现。只有要改公共行为时才读对应源码。
+2. 在工作目录写 JSON。普通页面用 `use` 引用组件。用 `python scripts/compose.py --list` 查名称，`python scripts/compose.py --get 组件名` 只取需要的字段。替换示例的标题、数据、单位、说明、来源、重点与路径。没有材料依据的字段应清空或删去。
+3. 从技能目录运行 `python scripts/compose.py --json 输入文件 --out 输出文件.html`。路径按实际工作目录填写。先用现成组件组装，避免手写重复的图表、动画、控制器和样式。
+4. 核对[约定](references/conventions.md)中的交付检查。多页演示默认以目录开场，只在右上方列出章节入口。正文从 01 页起，右下角常驻当前页码，展开后可选 00 返回目录。各页和看板共用同一张浅灰等高线底图。演示稿由读者翻页。片内效果只在选中的页内发生，入场后停在可读状态。有人操作时指针带路，自动演示单个动作时由高亮发力。
 
-配色内置于 HTML。仅在维护色表时使用 `python scripts/sync_palette.py --check` 核对 [Catppuccin](https://github.com/catppuccin/catppuccin#-palette)，去掉 `--check` 同步色值。
+| 要做的内容 | 仿照的源配置 | 关注点 |
+| --- | --- | --- |
+| 从已有组件编排一份新稿 | [早高峰通勤](examples/source/commute.json) | 最短上手路径。用页面顺序和少量字段组织问题、比较、证据与结论 |
+| 目录、正文、多图与表格 | [城市空间与出行](examples/source/fastener-city.json) | 章节共用一个目录，片区表与[占比图](references/components.md#片区占比图)共用数据 |
+| 双语论文解读 | [R-Zero](examples/source/fastener-r-zero.json) | 术语和数据配对，专用图解的结构见[双语演示](references/components.md#双语演示) |
+| 论文筛选和详情 | [论文审阅](examples/source/fastener-papers.json) | 栏目与题录分开，先看[题录字段](references/components.md#论文看板) |
+
+制作端代码和预设留在技能内部。给读者的成稿不带组件导航、参数编辑器、配置下载或组件目录。需要特效时查[动效组件](references/components.md#动效组件)。未要求时不新增宣传片、组件预览页、自动翻页或其他附件。
+
+交付一份能直接打开的 HTML。换掉无关案例内容，核对数字与来源。用文本节点呈现材料，嵌入 JSON 时转义 `<`，外部来源只接收 HTTP 或 HTTPS 链接。小窗和全屏各试一次实际操作，检查换页、读数或筛选返回。说明未验证的设备或功能。
+
+分发技能时使用[打包脚本](scripts/package.py)。视频独立交付，保存在技能目录之外。
