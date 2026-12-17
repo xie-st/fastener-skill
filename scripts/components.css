@@ -1,0 +1,153 @@
+body:has(>#terrainMap){isolation:isolate;background-color:white}
+body>#terrainMap{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;user-select:none}
+.fContents{display:grid;gap:1.2cqw;width:max-content;max-width:43cqw;max-height:38.7cqw;overflow:auto;overscroll-behavior:contain}
+.fContents a{display:flex;align-items:baseline;justify-content:space-between;gap:1.8em;padding:.35em 0 .5em;color:inherit;text-decoration:none;font:400 1.61cqw/1.7 var(--toc-font,var(--body))}
+.fContents .inkMark{overflow-wrap:anywhere}
+.fContents .inkMark::before{top:.08em}
+.fContents small{font:400 .98cqw var(--sans);color:var(--ctp-latte-text,#536678)}
+main>.fContents{position:absolute;right:7%;top:6.35625cqw}
+/* 只有可操作的字头标记响应指针。标记可以在控件本身、子元素或链接的页题上。 */
+:where(a[href],button:enabled,[role=button],[role=option]):not([aria-disabled=true]):is(:hover,:focus-visible),
+header h1:has(>a[href]:is(:hover,:focus-visible)){
+ --f-mark-width:1.5em
+}
+@media(prefers-reduced-motion:no-preference){
+ :where(header h1:has(>a[href]),a[href] mark,h1 button,button .mark,.choice[aria-selected=true] span)::before{
+  transition:width .15s ease-out
+ }
+}
+.inkMark{display:inline-block;position:relative;isolation:isolate}
+.inkMark::before{content:"";position:absolute;top:.03em;left:0;z-index:-1;width:min(var(--f-mark-width,1.25em),100%);height:.48em;pointer-events:none;background:var(--mark-color);opacity:0;transform-origin:0 100%;scale:.8 1}
+.inkMark[data-lit]::before{opacity:var(--mark-alpha,.62);translate:var(--mark-x,0) 0;scale:1 var(--mark-h,1)}
+.inkMark[data-grow]{cursor:pointer}
+.inkMark[data-grow][aria-pressed=true]::before{width:100%}
+@media(prefers-reduced-motion:no-preference){
+ .inkMark::before{transition:width .15s ease-out,opacity .135s ease-out,scale .135s cubic-bezier(.2,.85,.3,1)}
+ .markLine .inkMark::before{transition:width .15s ease-out}
+}
+.fList.row,.fList.column,.fList.grouped,.fList .cluster{display:flex;align-items:flex-start;gap:.5em 1.4em}
+.fList.row,.fList.grouped{flex-wrap:wrap}
+.fList.column,.fList .cluster{flex-direction:column}
+.fList button{line-height:1.45}
+#component .fList:not(.picker) button{padding:.4em .24em}
+#component .fList button:hover{color:inherit}
+.fList button:hover .inkMark:not([data-lit])::before{--f-mark-width:1.25em;opacity:.24;scale:1 1}
+/* 菜单在锚点原位淡入淡出。收起后立即交还命中区，减少动态时直接切换。 */
+@media screen and (prefers-reduced-motion:no-preference){
+ :is(.picker ul,#paperFilters){opacity:1;transition:opacity .14s ease-out;transition:opacity .14s ease-out,display .14s allow-discrete}
+ :is(.picker ul,#paperFilters)[hidden]{opacity:0;pointer-events:none;transition-duration:.105s}
+ @starting-style{ :is(.picker ul,#paperFilters):not([hidden]){opacity:0} }
+}
+.picker{position:relative;isolation:isolate;width:max-content;max-width:100%;z-index:3}
+.picker>button{padding:.42em .5em;color:inherit}
+.picker>button::after{content:"";display:inline-block;width:.36em;height:.36em;margin:0 .12em .21em .85em;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg)}
+.picker>button[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}
+.picker ul{position:absolute;box-sizing:border-box;list-style:none;text-align:left;width:max-content;min-width:100%;max-width:min(25em,80vw);overflow:auto;overscroll-behavior:contain;margin:0;padding:.3em 0;background:white;box-shadow:0 .35em 1.25em #23365f18;font:400 1.34cqw/2.2 var(--sans);scrollbar-width:thin;scrollbar-color:#bcc8db white;z-index:5}
+#component .picker ul:focus{outline:none}
+.picker ul:focus-visible:not(:has(.preview)) li[aria-selected=true] span{text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#7e94a9}
+.picker li{cursor:pointer;white-space:normal;overflow-wrap:anywhere;padding:.07em 1.15em .07em 2.2em;position:relative}
+.picker li[aria-selected=true]::before{content:"✓";position:absolute;left:.62em}
+.picker li.preview span{background:linear-gradient(#dceaff,#dceaff) 0 0/min(100%,1.25em) .48em no-repeat}
+.picker li[data-order]::after{content:attr(data-order);margin-left:1.3em;font:400 .88em var(--sans);color:#277569}
+.fPie{height:auto;touch-action:pan-y}
+.fPie .years{cursor:ns-resize;touch-action:none;outline:none}
+.fPie .years:focus-visible{outline:2px solid #273f54;outline-offset:2px}
+.fPie text{font-family:"华文中宋",STZhongsong,serif;font-weight:400}
+.fPie .year{font-size:26px;transition:fill .1s}
+.fPie .year.current{fill:white}
+.fPie .handle{transition:transform .135s cubic-bezier(.22,.8,.3,1)}
+.fPie .piece text{fill:#101820}
+.fPie .percent{font-size:24px;font-variant-numeric:tabular-nums}
+.fView{position:absolute;inset:calc(var(--edge) + 2.5 * var(--row)) var(--side) 11%;display:grid;place-items:center;--coral:#ff9cab;font:400 1.65cqw/1.45 var(--song);font-variant-numeric:tabular-nums}
+.fView>svg{width:100%;height:100%;position:absolute;touch-action:pinch-zoom;overflow:visible}
+.fView text{font:400 20px var(--sans);fill:var(--ink)}
+.fView text.label,.fView .percent{font:400 24px var(--song)}
+.fView .piece text,.fView .year{font-family:var(--song)}
+.fView .piece text:not(.percent){font-size:18px}
+.fView text.number{font:400 32px var(--song)}
+.fView .units .sample circle{transition:fill .135s ease-out}
+.fView .units .sample.selected circle{fill:currentColor}
+.fView .elastic{transition:transform .135s cubic-bezier(.2,.85,.3,1),translate .15s ease-out}
+.fView .follow{transition:transform .135s cubic-bezier(.2,.85,.3,1),opacity .1s;pointer-events:none}
+.fView text.gain{font:400 24px var(--song);fill:#208471}
+.fView text.hint,.fView text.axis{font-size:18px;fill:#536a7c}
+.fView text.num{font-size:19px}
+.fView text.tick{font-size:18px}
+.fView text.tick.hot{fill:white;font-weight:400}
+.fView text.readout{font-weight:600}
+.fView.linked{grid-template-columns:1fr 1fr;column-gap:4.25cqw;align-content:center;row-gap:2.65cqw;justify-items:start}
+.fView .panel{width:100%;min-width:0}
+.fView .panel svg{display:block;width:100%;margin-top:.85cqw;overflow:visible;touch-action:pinch-zoom}
+.fView .fKeys{display:flex;grid-column:1/-1;gap:3.2cqw;font-size:1.4cqw}
+.fView .fKeys span::before{content:"";display:inline-block;width:1.7em;border-top:.16em solid var(--key);margin:0 .5em .3em 0}
+.fView.calendar{align-content:center;gap:3.6cqw;--small:1.38cqw;--ctp-latte-overlay0:#a0b3c4;--ctp-latte-text:#3073a7;--sun:#f9e2af;--sub:#536a7c;--quiet:#8895a7;--accent:#89c9ff;--pink:#ff9cab}
+.fView .fTotal{width:100%;font:400 2.45cqw var(--song)}
+.fView .fCalendar{width:100%}
+.fCalendar{flex:1;display:grid;grid-template-columns:repeat(13,1fr);position:relative;isolation:isolate}
+.fCalendar .period{position:relative;min-height:calc(3.94em + var(--bar-height,clamp(33px,3vw,54px)));display:flex;flex-direction:column;align-items:center;justify-content:end;padding:.4em 0 .23em;gap:.29em;font:400 var(--small)/1.35 var(--sans)}
+.fCalendar .quantity{color:var(--sub);font-size:.92em;line-height:1.1}
+.fCalendar .bar{width:48%;height:calc(var(--h)*var(--bar-height,clamp(33px,3vw,54px)));background:var(--period-fill,var(--accent));opacity:.78;transition:height .18s ease-out,background-color .14s,opacity .14s}
+.fCalendar .period.last .bar{background:var(--ctp-latte-overlay0,#9ca0b0)}
+.fCalendar .period:disabled{color:var(--quiet);opacity:.68}
+.fCalendar .period.active .bar,.fCalendar .period.under .bar{opacity:1}
+.fCalendar .period.active .bar{background:var(--ctp-latte-text,#4c4f69)}
+.fCalendar .period.active .month{font-weight:600}
+.fCalendar .month{min-width:3.2em;text-align:center;line-height:1.7;position:relative}
+.fCalendar .period.active .month::before{content:"";position:absolute;inset:.16em 0;background:var(--sun);opacity:.74;z-index:-1}
+.fCalendar .fWindow{position:absolute;bottom:.23em;inset-inline:0;display:grid;grid-template-columns:repeat(13,1fr);height:1.7em;background:var(--pink);color:white;text-align:center;z-index:1;opacity:0;font:400 var(--small)/1.7 var(--sans);pointer-events:none;transition:clip-path .135s cubic-bezier(.2,.85,.3,1),opacity .1s}
+main:has(.paging.open)>footer{visibility:hidden}
+main .paging.longDeck{width:max-content;right:calc(var(--side) - 1.5cqw)}
+.paging.longDeck .fList.picker>button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:.2em 0}
+.paging.longDeck .fList.picker ul{width:24em;max-width:75cqw;font-family:var(--sans)}
+.fView .fPie .year{font-size:26px}
+.fView .fPie .year.current{fill:white}
+#component .fCalendar{--bar-height:12cqw}
+@media(prefers-reduced-motion:reduce),print{
+ .fView *,.fCalendar *,.fPie *{transition:none!important;animation:none!important}
+}
+
+
+@font-face{font-family:FastenerNormal;src:local("MiSans-Normal"),local("MiSans Normal");font-style:normal;font-weight:400}
+
+.fWindowClip{transition:transform .135s cubic-bezier(.2,.85,.3,1)}
+.fInverse{transition:opacity .1s}
+@media(prefers-reduced-motion:reduce),print{
+ .fWindowClip,.fInverse{transition:none!important}
+}
+
+/* 排名点与图例、散点和前后对比点分开处理。 */
+svg[data-type="rank"] .data.on .dot{fill:var(--c)}
+main .sheet table.fMeasure{width:max-content;max-width:100%;min-width:min(100%,var(--table-measure));margin-inline:auto}
+main[data-kind="table"] .sheet table.fMeasure :is(td,th){padding:.72cqw 1.02cqw}
+#body .sheet table.fMeasure :is(td,th){padding-inline:.8cqw}
+#body .sheet table.fMeasure :is(td,th):first-child{padding-left:0}
+#body .sheet table.fMeasure :is(td,th):last-child{padding-right:0}
+main>.paging{z-index:6}
+main:has(>#body)>footer{pointer-events:none}
+main:has(>#body)>footer a{pointer-events:auto}
+.fColumnZone{fill:transparent!important;stroke:none!important;pointer-events:all}
+.fView>.fPairs{width:auto;height:100%;aspect-ratio:580/406}
+
+
+#layoutGrid{display:none;position:absolute;z-index:450;pointer-events:none;overflow:visible;user-select:none;left:var(--side,7%);top:var(--edge,7%);width:86%;height:86%}
+@media screen{#layoutGrid.visible{display:block}}
+/* 正文页码常驻右下角，目录页不留热区。 */
+.paging[hidden]{display:none!important}
+.paging{position:absolute;right:calc(var(--side) - 3.5cqw + 1ch);bottom:calc(var(--edge) + var(--foot-line)/2);transform:translateY(50%);font:600 1.32cqw var(--sans);font-variant-numeric:tabular-nums;padding:1.5cqw;display:flex;justify-content:flex-end;width:7cqw;user-select:none;touch-action:manipulation;cursor:pointer}
+.paging.open{width:max-content}
+.pager{position:relative;isolation:isolate;display:flex;flex:none}
+.paging:not(.open) .pager{pointer-events:none}
+.pager button{flex:none;position:relative;border:0;background:none;cursor:pointer}
+.pager span,.pager button{will-change:transform,opacity}
+.pager span{position:absolute;top:10%;height:80%;width:4cqw;background:var(--pink);pointer-events:none}
+.pager button{width:4cqw;height:3.15cqw;padding:0;font:400 1.32cqw var(--sans);font-variant-numeric:tabular-nums;color:#536678;transition:color .09s}
+.pager button.chosen{color:#142434;font-weight:600}
+
+:is(#chart,.transport) .data,:is(#chart,.transport) .context{transition:opacity .14s ease-out}
+/* 淡化标注和折线时，保留数据点所在组的实色。 */
+:is(#chart,.transport).reading:not([data-type="trend"]) .data:not(.on):not(.peak),
+:is(#chart,.transport)[data-type="trend"].reading .data:not(.on):not(.peak)>text,
+:is(#chart,.transport).reading:not([data-type="trend"]) .context{opacity:.85}
+:is(#chart,.transport)[data-type="trend"] .data>text{transition:opacity .14s ease-out}
+:is(#chart,.transport)[data-type="trend"].reading > text.value{font-weight:600}
+.transport .inverse text{fill:white;font-weight:400}
