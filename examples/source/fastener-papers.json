@@ -1,0 +1,32 @@
+{
+  "view": "papers",
+  "catalog": {
+    "title": "论文审阅",
+    "key": "sample-dec-2026",
+    "year": "2026",
+    "overview": "四领域",
+    "asOf": "2026-12-15",
+    "groups": [
+      {
+        "name": "大模型与社科",
+        "full": "LLM for Social Science"
+      },
+      {
+        "name": "验证器与开放任务评价"
+      },
+      {
+        "name": "人机交互与校准"
+      },
+      {
+        "name": "文本优化"
+      },
+      {
+        "name": "RSI 专题",
+        "full": "递归自我改进（RSI）",
+        "separate": true,
+        "asOf": "2026-12-12"
+      }
+    ]
+  },
+  "records": "entries.json"
+}
