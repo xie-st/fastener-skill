@@ -1,2 +1,8 @@
 * text=auto eol=lf
 *.png binary
+*.mp4 export-ignore
+*.mov export-ignore
+*.webm export-ignore
+*.mkv export-ignore
+*.avi export-ignore
+*.m4v export-ignore
